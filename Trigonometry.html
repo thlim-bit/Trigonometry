@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operation: Wave & Identity — IGCSE Add Math (0606)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Space Grotesk & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090d16;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .font-mono-math {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Mathematical stacked fraction styling */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.22em;
+            line-height: 1.08;
+            font-size: 0.92em;
+        }
+        .frac > span.num {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 0.28em 0.12em;
+            display: block;
+            text-align: center;
+        }
+        .frac > span.den {
+            padding: 0.12em 0.28em 0;
+            display: block;
+            text-align: center;
+        }
+        .frac .frac {
+            font-size: 0.85em;
+            margin: 0.08em 0.15em;
+        }
+        /* Mathematical square root overbar styling */
+        .radicand {
+            border-top: 1.5px solid currentColor;
+            padding: 0 0.15em;
+            display: inline-block;
+            line-height: 1.15;
+        }
+        sup {
+            font-size: 0.72em;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+            top: -0.48em;
+        }
+        /* Custom Range Sliders for Oscilloscope */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            background: #1e293b;
+            border-radius: 999px;
+            border: 1px solid #334155;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -7px;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]:disabled::-webkit-slider-thumb {
+            background: #10b981;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+            cursor: not-allowed;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        /* Tactile Glass Panels */
+        .cyber-panel {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(10, 15, 28, 0.98));
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+        }
+        .neon-btn {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+            transition: all 0.2s ease;
+        }
+        .neon-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(56, 189, 248, 0.6);
+        }
+        .neon-btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+        /* Proof Check Box Styling */
+        .proof-check-box {
+            background: rgba(15, 23, 42, 0.92);
+            border: 1.5px solid rgba(148, 163, 184, 0.28);
+            transition: all 0.18s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .proof-check-box:hover {
+            border-color: #38bdf8;
+        }
+        .proof-check-box.checked-can {
+            border-color: #34d399;
+            background: rgba(6, 78, 59, 0.45);
+        }
+        .proof-check-box.checked-cannot {
+            border-color: #fbbf24;
+            background: rgba(120, 53, 15, 0.4);
+        }
+        /* Annotation Canvas */
+        .scratch-canvas {
+            touch-action: none;
+            cursor: crosshair;
+            background-image: radial-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Top Navigation & Telemetry HUD -->
+    <header class="w-full border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400 shadow-inner">
+                    <i class="fa-solid fa-wave-square text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-base sm:text-lg tracking-wide text-white leading-tight">
+                        OPERATION: WAVE &amp; IDENTITY
+                    </h1>
+                    <p class="text-xs text-cyan-400/90 font-mono-math">IGCSE Add Math 0606 • Interactive Tactical Lab</p>
+                </div>
+            </div>
+
+            <!-- Live Game Stats -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <div class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-amber-400 text-xs"></i>
+                    <span class="text-xs text-slate-400 hidden sm:inline">SCORE:</span>
+                    <span id="hud-score" class="font-mono-math font-bold text-amber-400 text-sm">0</span>
+                </div>
+
+                <div class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-fire text-rose-500 text-xs"></i>
+                    <span class="text-xs text-slate-400 hidden sm:inline">STREAK:</span>
+                    <span id="hud-streak" class="font-mono-math font-bold text-rose-400 text-sm">0</span>
+                </div>
+
+                <button onclick="toggleFormulaModal()" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-300 text-xs font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Formula Sheet</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stage Progress Strip -->
+        <div class="w-full bg-slate-900/90 border-t border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-2 overflow-x-auto text-xs font-mono-math" id="stage-tracker">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Interactive Arena -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-5 flex flex-col justify-center">
+        
+        <!-- Intro / Mission Briefing Screen -->
+        <section id="intro-screen" class="cyber-panel rounded-2xl p-6 sm:p-10 text-center max-w-3xl mx-auto my-auto">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono-math mb-4">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                SYSTEM READY • NO MULTIPLE-CHOICE GUESSING
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4 tracking-tight">
+                Master Every 0606 Trigonometry Archetype
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 max-w-2xl mx-auto">
+                Built around the fundamental trigonometric identities (<span class="font-mono-math text-cyan-300">sin²A + cos²A = 1</span>, <span class="font-mono-math text-cyan-300">sec²A = 1 + tan²A</span>, <span class="font-mono-math text-cyan-300">cosec²A = 1 + cot²A</span>) and IGCSE Add Math (0606) waveform, equation, parametric, and surd geometry challenges.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left mb-8">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                    <div class="text-cyan-400 font-bold text-xs font-mono-math mb-1">01 • WAVEFORMS</div>
+                    <p class="text-xs text-slate-400">Tune live oscilloscope curves, read amplitude &amp; period, and deduce a, b, and c from graphs.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                    <div class="text-emerald-400 font-bold text-xs font-mono-math mb-1">02 • EQUATIONS &amp; PROOFS</div>
+                    <p class="text-xs text-slate-400">Solve exact π &amp; degree roots and test yourself on randomized identity proving questions.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                    <div class="text-amber-400 font-bold text-xs font-mono-math mb-1">03 • PARAMETRIC &amp; SURDS</div>
+                    <p class="text-xs text-slate-400">Eliminate θ via identities and execute no-calculator Cosine &amp; Area surd geometry.</p>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="neon-btn px-8 py-4 rounded-xl font-display font-bold text-white text-base sm:text-lg tracking-wide inline-flex items-center gap-3">
+                <i class="fa-solid fa-play"></i>
+                <span>LAUNCH MISSION 1</span>
+            </button>
+        </section>
+
+        <!-- Active Mission Container -->
+        <section id="mission-screen" class="hidden space-y-4">
+            <!-- Mission Header Banner -->
+            <div class="cyber-panel rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span id="mission-badge" class="px-2.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 font-mono-math text-xs font-bold">STAGE 1</span>
+                        <span id="mission-paper-ref" class="text-xs text-slate-400 font-mono-math">0606 Archetype</span>
+                    </div>
+                    <h2 id="mission-title" class="font-display text-xl sm:text-2xl font-bold text-white">Mission Title</h2>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-center">
+                    <span id="mission-counter" class="text-xs font-mono-math text-slate-400 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">Mission 1 / 13</span>
+                </div>
+            </div>
+
+            <!-- Dynamic Mission Workspace -->
+            <div id="mission-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <!-- Left Column: Question + Answer / Option Boxes -->
+                <div id="mission-prompt-panel" class="lg:col-span-5 cyber-panel rounded-2xl p-5 flex flex-col justify-between">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Right Column: Graph / Expanded Annotation Workspace -->
+                <div id="mission-control-panel" class="lg:col-span-7 cyber-panel rounded-2xl p-5 flex flex-col justify-between">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Symbolic Math Keypad (Shown for algebraic/numeric input missions) -->
+            <div id="symbolic-keypad-bar" class="hidden cyber-panel rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-mono-math text-slate-400 mr-1">MATH KEYPAD:</span>
+                    <button type="button" onclick="insertSymbol('π')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-mono-math text-sm font-bold border border-slate-700">π</button>
+                    <button type="button" onclick="insertSymbol('√(')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-mono-math text-sm font-bold border border-slate-700">√( )</button>
+                    <button type="button" onclick="insertSymbol('/')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono-math text-sm font-bold border border-slate-700">÷ (/)</button>
+                    <button type="button" onclick="insertSymbol('^2')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-mono-math text-sm font-bold border border-slate-700">x²</button>
+                    <button type="button" onclick="insertSymbol('-')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono-math text-sm font-bold border border-slate-700">−</button>
+                    <button type="button" onclick="insertSymbol('+')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono-math text-sm font-bold border border-slate-700">+</button>
+                    <button type="button" onclick="insertSymbol('(')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono-math text-sm border border-slate-700">(</button>
+                    <button type="button" onclick="insertSymbol(')')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono-math text-sm border border-slate-700">)</button>
+                </div>
+                <div class="text-xs text-slate-400 font-mono-math">
+                    Tip: Type <span class="text-cyan-300">pi</span> for π, <span class="text-emerald-300">sqrt(3)</span> for √3
+                </div>
+            </div>
+
+            <!-- Feedback & Action Banner -->
+            <div id="feedback-banner" class="hidden rounded-2xl p-4 border transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3">
+                    <div id="feedback-icon" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5"></div>
+                    <div>
+                        <h4 id="feedback-heading" class="font-bold text-sm sm:text-base">Status</h4>
+                        <div id="feedback-text" class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed"></div>
+                    </div>
+                </div>
+                <div id="feedback-actions" class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                    <!-- Populated dynamically with Retry / Skip / Next Mission buttons -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Victory Summary Screen -->
+        <section id="victory-screen" class="hidden cyber-panel rounded-2xl p-6 sm:p-10 text-center max-w-2xl mx-auto my-auto">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="font-display text-3xl font-bold text-white mb-2">All 0606 Trigonometry Sectors Cleared!</h2>
+            <p class="text-slate-300 text-sm mb-6">You have completed waveform tuning, curve parameter analysis, radian/degree equations, identity proving checks, parameter elimination, and exact non-calculator surd geometry.</p>
+            
+            <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mb-8">
+                <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                    <div class="text-xs text-slate-400 font-mono-math">FINAL SCORE</div>
+                    <div id="final-score" class="text-2xl font-bold font-mono-math text-amber-400 mt-1">0</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                    <div class="text-xs text-slate-400 font-mono-math">MAX STREAK</div>
+                    <div id="final-streak" class="text-2xl font-bold font-mono-math text-cyan-400 mt-1">0</div>
+                </div>
+            </div>
+
+            <button onclick="resetGame()" class="neon-btn px-7 py-3.5 rounded-xl font-display font-bold text-white text-sm tracking-wide inline-flex items-center gap-2">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>PLAY AGAIN</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Formula Sheet Modal -->
+    <div id="formula-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="cyber-panel rounded-2xl max-w-2xl w-full p-6 border border-indigo-400/40 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-indigo-400"></i>
+                    <span>0606 Trigonometry Tactical Reference</span>
+                </h3>
+                <button onclick="toggleFormulaModal()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono-math">
+                <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                    <div class="text-cyan-400 font-bold">CORE IDENTITIES</div>
+                    <div>sin²A + cos²A = 1</div>
+                    <div>sec²A = 1 + tan²A</div>
+                    <div>cosec²A = 1 + cot²A</div>
+                    <div id="formula-quotient-identities"></div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                    <div class="text-emerald-400 font-bold">WAVE TRANSFORMATIONS</div>
+                    <div>y = a sin(bx) + c</div>
+                    <div>Amplitude = |a|</div>
+                    <div id="formula-period-ratio"></div>
+                    <div id="formula-period-divisor"></div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                    <div class="text-amber-400 font-bold">EXACT SPECIAL ANGLES</div>
+                    <div id="formula-angle-30"></div>
+                    <div id="formula-angle-45"></div>
+                    <div id="formula-angle-60"></div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                    <div class="text-rose-400 font-bold">TRIANGLE FORMULAE</div>
+                    <div id="formula-area-rule"></div>
+                    <div>Cosine Rule: a² = b² + c² − 2bc cos A</div>
+                    <div id="formula-sine-rule"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Helper for stacked HTML fractions and clean radical bars
+        const f = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+        const sq = (val) => `√<span class="radicand">${val}</span>`;
+
+        // Web Audio Sound Synthesizer (Zero external URLs required)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.09);
+                    osc.frequency.setValueAtTime(783.99, now + 0.18);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                } else if (type === 'error') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(190, now);
+                    osc.frequency.linearRampToValueAtTime(130, now + 0.28);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(680, now);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                }
+            } catch (e) {
+                // Fallback silently if audio blocked
+            }
+        }
+
+        // Populate Formula Sheet expressions with proper stacked fractions and surd bars
+        function renderFormulaSheetMath() {
+            const qIdent = document.getElementById('formula-quotient-identities');
+            if (qIdent) {
+                qIdent.innerHTML = `tan A = ${f('sin A', 'cos A')}, &nbsp; cot A = ${f('cos A', 'sin A')}`;
+            }
+            const pRatio = document.getElementById('formula-period-ratio');
+            if (pRatio) {
+                pRatio.innerHTML = `Period = ${f('360°', 'b')} &nbsp;or&nbsp; ${f('2π', 'b')}`;
+            }
+            const pDiv = document.getElementById('formula-period-divisor');
+            if (pDiv) {
+                pDiv.innerHTML = `For y = a cos(${f('x', 'b')}) + c: Period = 360° × b`;
+            }
+            const a30 = document.getElementById('formula-angle-30');
+            if (a30) {
+                a30.innerHTML = `30° (${f('π', '6')}): sin = ${f('1', '2')}, cos = ${f(sq('3'), '2')}, tan = ${f('1', sq('3'))}`;
+            }
+            const a45 = document.getElementById('formula-angle-45');
+            if (a45) {
+                a45.innerHTML = `45° (${f('π', '4')}): sin = ${f(sq('2'), '2')}, cos = ${f(sq('2'), '2')}, tan = 1`;
+            }
+            const a60 = document.getElementById('formula-angle-60');
+            if (a60) {
+                a60.innerHTML = `60° (${f('π', '3')}): sin = ${f(sq('3'), '2')}, cos = ${f('1', '2')}, tan = ${sq('3')}`;
+            }
+            const areaRule = document.getElementById('formula-area-rule');
+            if (areaRule) {
+                areaRule.innerHTML = `Area = ${f('1', '2')}ab sin C`;
+            }
+            const sineRule = document.getElementById('formula-sine-rule');
+            if (sineRule) {
+                sineRule.innerHTML = `Sine Rule: ${f('a', 'sin A')} = ${f('b', 'sin B')} = ${f('c', 'sin C')}`;
+            }
+        }
+        renderFormulaSheetMath();
+
+        // Safe Mathematical Expression Evaluator (Supports π, √, ^, trig, implicit multiplication)
+        function evaluateMathString(rawStr, xVar = null) {
+            if (!rawStr || typeof rawStr !== 'string') return NaN;
+            let expr = rawStr.trim().toLowerCase();
+            if (!expr) return NaN;
+
+            expr = expr.replace(/π/g, 'pi')
+                       .replace(/−/g, '-')
+                       .replace(/×/g, '*')
+                       .replace(/÷/g, '/')
+                       .replace(/√\(/g, 'sqrt(')
+                       .replace(/√([0-9.]+)/g, 'sqrt($1)')
+                       .replace(/\^/g, '**');
+
+            // Implicit multiplication rules
+            expr = expr.replace(/(\d)(pi|x|sqrt\(|sin\(|cos\(|tan\()/g, '$1*$2');
+            expr = expr.replace(/(pi|x|\))(\d|pi|x|sqrt\()/g, '$1*$2');
+            expr = expr.replace(/\)\(/g, ')*(');
+
+            if (/[^0-9a-z+\-*/().\s]/.test(expr)) return NaN;
+
+            try {
+                const fn = new Function('x', `
+                    const pi = Math.PI;
+                    const sqrt = Math.sqrt;
+                    const sin = Math.sin;
+                    const cos = Math.cos;
+                    const tan = Math.tan;
+                    const abs = Math.abs;
+                    return (${expr});
+                `);
+                const res = fn(xVar);
+                return (typeof res === 'number' && isFinite(res)) ? res : NaN;
+            } catch (err) {
+                return NaN;
+            }
+        }
+
+        // Helper to pick a random item from an array
+        function pickRandom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        // Helper to format a signed constant for clean display (e.g., "+ 3" or "− 2")
+        function fmtSigned(val) {
+            if (val === 0) return '';
+            return val > 0 ? `+ ${val}` : `− ${Math.abs(val)}`;
+        }
+
+        // Build 3 randomized "Show that" proving questions based on the core identities & reference sheet
+        function buildRandomizedProofQuestions() {
+            const pA = pickRandom(['A', 'θ', 'x']);
+            const k1 = pickRandom([1, 2, 3]);
+            const k2 = pickRandom([1, 2, 3]);
+
+            // Question 1: Varied identity from reference sheet (tan^2 / (1 + tan^2) or cot^2 / (1 + cot^2) or 1 / (1 + tan^2))
+            const q1Mode = pickRandom(['sin_tan_over_sec2', 'cos_cot_over_cosec2', 'inv_one_plus_tan2']);
+            let v1;
+            if (q1Mode === 'sin_tan_over_sec2') {
+                const coeffStr = k1 === 1 ? '' : `${k1} `;
+                v1 = {
+                    lhs: f(`${coeffStr}sin ${pA} tan²${pA}`, `1 + tan²${pA}`),
+                    rhs: `${coeffStr}sin³${pA}`,
+                    working: `
+                        <div class="font-mono-math space-y-1.5 text-xs sm:text-sm">
+                            <div><strong>1.</strong> Using <span class="text-cyan-300">1 + tan²${pA} = sec²${pA}</span>: &nbsp; ${f(`${coeffStr}sin ${pA} tan²${pA}`, `sec²${pA}`)}</div>
+                            <div><strong>2.</strong> Substitute <span class="text-cyan-300">tan ${pA} = ${f(`sin ${pA}`, `cos ${pA}`)}</span> and <span class="text-cyan-300">sec²${pA} = ${f('1', `cos²${pA}`)}</span>:</div>
+                            <div class="pl-3">= ${coeffStr ? coeffStr + '· ' : ''}sin ${pA} · ${f(`sin²${pA}`, `cos²${pA}`)} ÷ ${f('1', `cos²${pA}`)} = <strong>${coeffStr}sin³${pA}</strong> (shown).</div>
+                        </div>
+                    `
+                };
+            } else if (q1Mode === 'cos_cot_over_cosec2') {
+                const coeffStr = k1 === 1 ? '' : `${k1} `;
+                v1 = {
+                    lhs: f(`${coeffStr}cos ${pA} cot²${pA}`, `1 + cot²${pA}`),
+                    rhs: `${coeffStr}cos³${pA}`,
+                    working: `
+                        <div class="font-mono-math space-y-1.5 text-xs sm:text-sm">
+                            <div><strong>1.</strong> Using <span class="text-cyan-300">1 + cot²${pA} = cosec²${pA}</span>: &nbsp; ${f(`${coeffStr}cos ${pA} cot²${pA}`, `cosec²${pA}`)}</div>
+                            <div><strong>2.</strong> Substitute <span class="text-cyan-300">cot ${pA} = ${f(`cos ${pA}`, `sin ${pA}`)}</span> and <span class="text-cyan-300">cosec²${pA} = ${f('1', `sin²${pA}`)}</span>:</div>
+                            <div class="pl-3">= ${coeffStr ? coeffStr + '· ' : ''}cos ${pA} · ${f(`cos²${pA}`, `sin²${pA}`)} ÷ ${f('1', `sin²${pA}`)} = <strong>${coeffStr}cos³${pA}</strong> (shown).</div>
+                        </div>
+                    `
+                };
+            } else {
+                const coeffStr = k1 === 1 ? '' : `${k1} `;
+                v1 = {
+                    lhs: f(`${coeffStr}`, `1 + tan²${pA}`),
+                    rhs: `${coeffStr}cos²${pA}`,
+                    working: `
+                        <div class="font-mono-math space-y-1.5 text-xs sm:text-sm">
+                            <div><strong>1.</strong> Using <span class="text-cyan-300">1 + tan²${pA} = sec²${pA}</span>: &nbsp; ${f(`${coeffStr}`, `sec²${pA}`)}</div>
+                            <div><strong>2.</strong> Since <span class="text-cyan-300">sec ${pA} = ${f('1', `cos ${pA}`)}</span>, ${f('1', `sec²${pA}`)} = cos²${pA}:</div>
+                            <div class="pl-3">Result = <strong>${coeffStr}cos²${pA}</strong> (shown).</div>
+                        </div>
+                    `
+                };
+            }
+
+            // Question 2: Varied radical identity involving sqrt(cosec^2 - 1), sqrt(1 + tan^2), or sqrt(1 + cot^2)
+            const q2Mode = pickRandom(['sec_sum', 'cosec_sum', 'tan_cot_diff']);
+            let v2;
+            if (q2Mode === 'sec_sum') {
+                v2 = {
+                    ang: pA,
+                    lhs: `${f(`sin ${pA}`, sq(`cosec²${pA} − 1`))} + ${f('1', sq(`1 + tan²${pA}`))}`,
+                    rhs: `sec ${pA}`,
+                    working: `
+                        <div class="font-mono-math space-y-1.5 text-xs sm:text-sm">
+                            <div><strong>1.</strong> Using <span class="text-cyan-300">cosec²${pA} − 1 = cot²${pA}</span> and <span class="text-cyan-300">1 + tan²${pA} = sec²${pA}</span>:</div>
+                            <div class="pl-3">= ${f(`sin ${pA}`, `cot ${pA}`)} + ${f('1', `sec ${pA}`)} = sin ${pA} · ${f(`sin ${pA}`, `cos ${pA}`)} + cos ${pA}</div>
+                            <div><strong>2.</strong> Combine using <span class="text-cyan-300">sin²${pA} + cos²${pA} = 1</span>:</div>
+                            <div class="pl-3">= ${f(`sin²${pA} + cos²${pA}`, `cos ${pA}`)} = ${f('1', `cos ${pA}`)} = <strong>sec ${pA}</strong>.</div>
+                        </div>
+                    `
+                };
+            } else if (q2Mode === 'cosec_sum') {
+                v2 = {
+                    ang: pA,
+                    lhs: `${f(`cos ${pA}`, sq(`sec²${pA} − 1`))} + ${f('1', sq(`1 + cot²${pA}`))}`,
+                    rhs: `cosec ${pA}`,
+                    working: `
+                        <div class="font-mono-math space-y-1.5 text-xs sm:text-sm">
+                            <div><strong>1.</strong> Using <span class="text-cyan-300">sec²${pA} − 1 = tan²${pA}</span> and <span class="text-cyan-300">1 + cot²${pA} = cosec²${pA}</span>:</div>
+                            <div class="pl-3">= ${f(`cos ${pA}`, `tan ${pA}`)} + ${f('1', `cosec ${pA}`)} = cos ${pA} · ${f(`cos ${pA}`, `sin ${pA}`)} + sin ${pA}</div>
+                            <div><strong>2.</strong> Combine using <span class="text-cyan-300">sin²${pA} + cos²${pA} = 1</span>:</div>
+                            <div class="pl-3">= ${f(`cos²${pA} + sin²${pA}`, `sin ${pA}`)} = ${f('1', `sin ${pA}`)} = <strong>cosec ${pA}</strong>.</div>
+                        </div>
+                    `
+                };
+            } else {
+                v2 = {
+                    ang: pA,
+                    lhs: `${f(sq(`sec²${pA} − 1`), `sec ${pA}`)} · ${f(sq(`cosec²${pA} − 1`), `cosec ${pA}`)}`,
+                    rhs: `sin²${pA}`,
+                    working: `
+                        <div class="font-mono-math space-y-1.5 text-xs sm:text-sm">
+                            <div><strong>1.</strong> Substitute <span class="text-cyan-300">sec²${pA} − 1 = tan²${pA}</span> and <span class="text-cyan-300">cosec²${pA} − 1 = cot²${pA}</span>:</div>
+                            <div class="pl-3">= ${f(`tan ${pA}`, `sec ${pA}`)} · ${f(`cot ${pA}`, `cosec ${pA}`)}</div>
+                            <div><strong>2.</strong> Write in terms of <span class="text-cyan-300">sin ${pA}</span> and <span class="text-cyan-300">cos ${pA}</span>:</div>
+                            <div class="pl-3">= (${f(`sin ${pA}`, `cos ${pA}`)} · cos ${pA}) · (${f(`cos ${pA}`, `sin ${pA}`)} · sin ${pA}) = <strong>sin²${pA}</strong>.</div>
+                        </div>
+                    `
+                };
+            }
+
+            // Question 3: Varied polynomial-in-tan/cot or product identity from reference sheet
+            const q3Mode = pickRandom(['linear_tan2_from_sin2', 'cosec_over_cot', 'tan_plus_sec_sq']);
+            let v3;
+            if (q3Mode === 'linear_tan2_from_sin2') {
+                const cNum = pickRandom([2, 3, 4]);
+                v3 = {
+                    lhs: f(`1 + ${cNum} sin²x`, 'cos²x'),
+                    rhs: `${cNum + 1} tan²x + 1`,
+                    working: `
+                        <div class="font-mono-math space-y-1.5 text-xs sm:text-sm">
+                            <div><strong>1.</strong> Using <span class="text-cyan-300">sin²x + cos²x = 1</span> ⇒ <span class="text-cyan-300">sin²x = 1 − cos²x</span>:</div>
+                            <div class="pl-3">Numerator = 1 + ${cNum}(1 − cos²x) = (${cNum + 1}) − ${cNum} cos²x</div>
+                            <div><strong>2.</strong> Divide by <span class="text-cyan-300">cos²x</span> and use <span class="text-cyan-300">sec²x = 1 + tan²x</span>:</div>
+                            <div class="pl-3">= ${f((cNum + 1).toString(), 'cos²x')} − ${cNum} = (${cNum + 1})(1 + tan²x) − ${cNum} = <strong>${cNum + 1} tan²x + 1</strong>.</div>
+                        </div>
+                    `
+                };
+            } else if (q3Mode === 'cosec_over_cot') {
+                const pPow = pickRandom([2, 3, 4]);
+                v3 = {
+                    lhs: `sin<sup>${pPow}</sup>x ${f('cosec x', 'cot x')}`,
+                    rhs: `sin<sup>${pPow - 1}</sup>x tan x`,
+                    working: `
+                        <div class="font-mono-math space-y-1.5 text-xs sm:text-sm">
+                            <div><strong>1.</strong> Using <span class="text-cyan-300">cosec x = ${f('1', 'sin x')}</span> and <span class="text-cyan-300">cot x = ${f('cos x', 'sin x')}</span>:</div>
+                            <div class="pl-3">${f('cosec x', 'cot x')} = ${f('1', 'sin x')} ÷ ${f('cos x', 'sin x')} = ${f('1', 'cos x')}</div>
+                            <div><strong>2.</strong> Multiply by <span class="text-cyan-300">sin<sup>${pPow}</sup>x</span>:</div>
+                            <div class="pl-3">= sin<sup>${pPow}</sup>x · ${f('1', 'cos x')} = sin<sup>${pPow - 1}</sup>x · ${f('sin x', 'cos x')} = <strong>sin<sup>${pPow - 1}</sup>x tan x</strong>.</div>
+                        </div>
+                    `
+                };
+            } else {
+                v3 = {
+                    lhs: `(tan x + sec x)²`,
+                    rhs: f('1 + sin x', '1 − sin x'),
+                    working: `
+                        <div class="font-mono-math space-y-1.5 text-xs sm:text-sm">
+                            <div><strong>1.</strong> Write in terms of <span class="text-cyan-300">sin x</span> and <span class="text-cyan-300">cos x</span>:</div>
+                            <div class="pl-3">tan x + sec x = ${f('sin x', 'cos x')} + ${f('1', 'cos x')} = ${f('1 + sin x', 'cos x')}</div>
+                            <div><strong>2.</strong> Square both and apply <span class="text-cyan-300">cos²x = 1 − sin²x = (1 − sin x)(1 + sin x)</span>:</div>
+                            <div class="pl-3">= ${f('(1 + sin x)²', '1 − sin²x')} = ${f('(1 + sin x)²', '(1 − sin x)(1 + sin x)')} = <strong>${f('1 + sin x', '1 − sin x')}</strong>.</div>
+                        </div>
+                    `
+                };
+            }
+
+            return [
+                {
+                    stage: 3,
+                    stageName: "Identity Proofs",
+                    paperRef: "Identity Reference • Proving Check I",
+                    title: "Identity Proof Check I",
+                    type: "proof_check",
+                    prompt: `Given <strong>sin²A + cos²A = 1</strong>, <strong>sec²A = 1 + tan²A</strong>, and <strong>cosec²A = 1 + cot²A</strong>:
+                             <div class="mt-2.5 p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-emerald-300 text-sm sm:text-base">
+                                Show that &nbsp; ${v1.lhs} &nbsp; can be written as &nbsp; ${v1.rhs}
+                             </div>`,
+                    workingHtml: v1.working,
+                    explanation: "Great! You confirmed you can prove this identity using the Pythagorean and quotient identities."
+                },
+                {
+                    stage: 3,
+                    stageName: "Identity Proofs",
+                    paperRef: "Identity Reference • Proving Check II",
+                    title: "Identity Proof Check II",
+                    type: "proof_check",
+                    prompt: `Given <strong>0 ≤ ${v2.ang} &lt; ${f('π', '2')}</strong> and the standard trigonometric identities:
+                             <div class="mt-2.5 p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-emerald-300 text-sm sm:text-base">
+                                Show that &nbsp; ${v2.lhs} &nbsp; can be written as &nbsp; ${v2.rhs}
+                             </div>`,
+                    workingHtml: v2.working,
+                    explanation: "Solid work! You confirmed you can complete this radical identity proof."
+                },
+                {
+                    stage: 3,
+                    stageName: "Identity Proofs",
+                    paperRef: "Identity Reference • Proving Check III",
+                    title: "Identity Proof Check III",
+                    type: "proof_check",
+                    prompt: `Using the trigonometric identities for <strong>−${f('π', '2')} &lt; x &lt; ${f('π', '2')}</strong>:
+                             <div class="mt-2.5 p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-emerald-300 text-sm sm:text-base">
+                                Show that &nbsp; ${v3.lhs} &nbsp; can be written as &nbsp; ${v3.rhs}
+                             </div>`,
+                    workingHtml: v3.working,
+                    explanation: "Nicely done! You confirmed you can carry out this identity proof."
+                }
+            ];
+        }
+
+        // Dynamically generate a randomized mission set from Stage 1 to Stage 5
+        function generateRandomizedMissions() {
+            // Stage 1.1: Randomized function (cos or sin) with divisor x/b
+            const m1_fn = pickRandom(['cos_div', 'sin_div']);
+            const m1_a = pickRandom([1, 2, 3, 4, 5]);
+            const m1_b = pickRandom([2, 3, 4]);
+            const m1_c = pickRandom([-5, -4, -3, -2, -1, 1, 2, 3]);
+            const m1_period = 360 * m1_b;
+            const m1_fnName = m1_fn === 'cos_div' ? 'cos' : 'sin';
+            const m1_eqDisp = `y = a ${m1_fnName}(${f('x', 'b')}) + c`;
+            const m1_targetEq = `y = ${m1_a === 1 ? '' : m1_a} ${m1_fnName}(${f('x', m1_b.toString())}) ${fmtSigned(m1_c)}`;
+
+            // Stage 1.2: Randomized function (sin or cos) with frequency bx and domain
+            const m2_fn = pickRandom(['sin_mul', 'cos_mul']);
+            const m2_a = pickRandom([2, 3, 4, 5]);
+            const m2_b = pickRandom([2, 3, 4]);
+            const m2_c = pickRandom([-3, -2, -1, 1, 2, 3]);
+            const m2_period = 360 / m2_b;
+            const m2_dom = pickRandom([[-180, 180], [-360, 360], [0, 360]]);
+            const m2_fnName = m2_fn === 'sin_mul' ? 'sin' : 'cos';
+            const m2_eqDisp = `y = a ${m2_fnName}(bx) + c`;
+            const m2_targetEq = `g(x) = ${m2_a} ${m2_fnName}(${m2_b}x) ${fmtSigned(m2_c)}`;
+
+            // Stage 1.3: Graph Parameter Deduction I (randomized function & coefficients)
+            const m3_fn = pickRandom(['cos_div', 'sin_div']);
+            const m3_a = pickRandom([2, 3, 4]);
+            const m3_b = pickRandom([2, 3]);
+            const m3_c = pickRandom([-4, -3, -2, -1, 1, 2]);
+            const m3_fnName = m3_fn === 'cos_div' ? 'cos' : 'sin';
+
+            // Stage 1.4: Graph Parameter Deduction II (randomized function, frequency & domain)
+            const m4_fn = pickRandom(['cos_mul', 'sin_mul']);
+            const m4_a = pickRandom([2, 3, 4]);
+            const m4_b = pickRandom([2, 3, 4]);
+            const m4_c = pickRandom([-2, -1, 1, 2, 3]);
+            const m4_dom = pickRandom([[-180, 180], [-360, 360]]);
+            const m4_fnName = m4_fn === 'cos_mul' ? 'cos' : 'sin';
+
+            // Stage 2.1: Compound secant or cosecant equation in radians
+            const useSec21 = Math.random() < 0.5;
+            const shiftOptions = [
+                { label: f('π', '6'), val: Math.PI / 6 },
+                { label: f('π', '4'), val: Math.PI / 4 },
+                { label: f('π', '3'), val: Math.PI / 3 }
+            ];
+            const s21 = pickRandom(shiftOptions);
+            const k21 = pickRandom([1, 2, 3]);
+            const mult21 = pickRandom([2, 3]);
+            // 3 * sec^2(mult21 * theta + shift) = 4  =>  cos(u) = +-sqrt(3)/2
+            // or 3 * cosec^2(mult21 * theta + shift) = 4 => sin(u) = +-sqrt(3)/2
+            const baseU21 = useSec21
+                ? [-5 * Math.PI / 6, -Math.PI / 6, Math.PI / 6, 5 * Math.PI / 6]
+                : [-2 * Math.PI / 3, -Math.PI / 3, Math.PI / 3, 2 * Math.PI / 3];
+            const domMin21 = -Math.PI / 2;
+            const domMax21 = Math.PI / 2;
+            const roots21 = baseU21
+                .map(u => (u - s21.val) / mult21)
+                .filter(r => r > domMin21 && r < domMax21)
+                .sort((a, b) => a - b);
+            const trigFn21 = useSec21 ? 'sec²' : 'cosec²';
+            const multLabel21 = mult21 === 1 ? 'θ' : `${mult21}θ`;
+            const eq21Text = `${3 * k21} ${trigFn21}(${multLabel21} + ${s21.label}) = ${4 * k21}`;
+
+            // Stage 2.2: Degree equation with randomized coefficients
+            const m22_d = pickRandom([3, 4, 5]);
+            const useCosRoot22 = Math.random() < 0.5;
+            const degBase22 = useCosRoot22
+                ? Math.round((Math.acos(1 / m22_d) * 180 / Math.PI) * 10) / 10
+                : Math.round((Math.asin(1 / m22_d) * 180 / Math.PI) * 10) / 10;
+            const roots22 = useCosRoot22
+                ? [degBase22, Math.round((360 - degBase22) * 10) / 10].sort((a, b) => a - b)
+                : [degBase22, Math.round((180 - degBase22) * 10) / 10].sort((a, b) => a - b);
+            const m22_p = m22_d;
+            const m22_q = useCosRoot22 ? ((m22_d * m22_d - 1) - m22_d) : (m22_d - (m22_d * m22_d - 1));
+            const eq22Text = useCosRoot22
+                ? `${m22_p} cot x ${fmtSigned(m22_q)} csc x = tan x`
+                : `${m22_p} tan x ${fmtSigned(m22_q)} sec x = cot x`;
+
+            // 3 Randomized Identity Proving Check Missions
+            const proofChecks = buildRandomizedProofQuestions();
+
+            // Stage 4.1: Parameter Elimination (randomized identity & constants)
+            const elimMode = pickRandom(['cot_csc', 'sec_tan']);
+            const m41_p = pickRandom([1, 2, 3, 4, 5]);
+            const m41_m = pickRandom([1, 2, 3, 4]);
+            const m41_q = pickRandom([1, 2, 3]);
+            const qSq41 = m41_q * m41_q;
+            const qSq41Str = qSq41 === 1 ? '1' : qSq41.toString();
+            const qParam41 = m41_q === 1 ? `(x ${fmtSigned(-m41_p)})` : f(`x ${fmtSigned(-m41_p)}`, m41_q.toString());
+
+            let m41Prompt, m41Eval, m41Pts, m41Exp;
+            if (elimMode === 'cot_csc') {
+                m41Prompt = `Eliminate the parameter <strong>θ</strong> to express <strong>y</strong> directly in terms of <strong>x</strong>:
+                             <div class="mt-2.5 p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-purple-300 text-base space-y-1">
+                                <div>cot²θ = ${f('1', `y + ${m41_m}`)} &nbsp;&nbsp;and&nbsp;&nbsp; csc θ = ${qParam41}</div>
+                             </div>`;
+                m41Eval = (x) => {
+                    const cscVal = (x - m41_p) / m41_q;
+                    return (1 / (cscVal * cscVal - 1)) - m41_m;
+                };
+                m41Pts = [m41_p + m41_q * 1.6, m41_p + m41_q * 2.1, m41_p + m41_q * 2.6];
+                m41Exp = `Correct! Using 1 + cot²θ = csc²θ gives y = ${f(qSq41Str, `(x ${fmtSigned(-m41_p)})² − ${qSq41Str}`)} − ${m41_m}.`;
+            } else {
+                m41Prompt = `Eliminate the parameter <strong>θ</strong> to express <strong>y</strong> directly in terms of <strong>x</strong>:
+                             <div class="mt-2.5 p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-purple-300 text-base space-y-1">
+                                <div>tan²θ = ${f('1', `y + ${m41_m}`)} &nbsp;&nbsp;and&nbsp;&nbsp; sec θ = ${qParam41}</div>
+                             </div>`;
+                m41Eval = (x) => {
+                    const secVal = (x - m41_p) / m41_q;
+                    return (1 / (secVal * secVal - 1)) - m41_m;
+                };
+                m41Pts = [m41_p + m41_q * 1.6, m41_p + m41_q * 2.1, m41_p + m41_q * 2.6];
+                m41Exp = `Correct! Using 1 + tan²θ = sec²θ gives y = ${f(qSq41Str, `(x ${fmtSigned(-m41_p)})² − ${qSq41Str}`)} − ${m41_m}.`;
+            }
+
+            // Stage 5.1: No-Calculator Cosine Rule with randomized surd sides and obtuse/acute angle
+            const m51_m = pickRandom([2, 3, 4, 5]);
+            const m51_n = pickRandom([1, 2, 3, 4, 5]);
+            const radChoice51 = pickRandom([
+                { rad: 3, deg: 120, cosVal: -0.5, cosLabel: `−${f('1', '2')}`, mult: 9 },
+                { rad: 2, deg: 135, cosVal: -Math.SQRT1_2, cosLabel: `−${f(sq('2'), '2')}`, mult: 6 }
+            ]);
+            // For 120°: (m√3 - n)^2 + (m√3 + n)^2 - 2(3m^2 - n^2)(-1/2) = 9m^2 + n^2
+            // For 135°: (m√2 - n)^2 + (m√2 + n)^2 - 2(2m^2 - n^2)(-√2/2) -> keep exact integer radicand for 120° or 60°
+            const use120 = Math.random() < 0.65;
+            const ang51 = use120 ? 120 : 60;
+            const cos51 = use120 ? -0.5 : 0.5;
+            const cos51Label = use120 ? `−${f('1', '2')}` : f('1', '2');
+            const acSqVal = use120
+                ? (9 * m51_m * m51_m + m51_n * m51_n)
+                : (3 * m51_m * m51_m + 3 * m51_n * m51_n);
+
+            // Stage 5.2: Surd Area with randomized side, angle (30° or 60°), and surd constants
+            const m52_u = pickRandom([2, 3, 4]);
+            const m52_v = pickRandom([1, 2, 3]);
+            const m52_r = pickRandom([3, 5]);
+            const m52_c = pickRandom([2, 3, 4]);
+            const m52_d = pickRandom([-2, -1, 1, 2]);
+            const use30 = Math.random() < 0.5;
+            const ang52 = use30 ? 30 : 60;
+            const sin52 = use30 ? 0.5 : (Math.sqrt(m52_r) / 2);
+            const sin52Label = use30 ? f('1', '2') : f(sq(m52_r.toString()), '2');
+            // Area = 0.5 * (u + v*sqrt(r)) * (c + d*sqrt(r)) * sin52
+            // Let factor = 0.5 * sin52 => for 30°: 1/4; for 60°: sqrt(r)/4
+            const prodA = m52_u * m52_c + m52_v * m52_d * m52_r;
+            const prodB = m52_u * m52_d + m52_v * m52_c;
+            const prodStr = prodB >= 0
+                ? `${prodA} + ${prodB === 1 ? '' : prodB}${sq(m52_r.toString())}`
+                : `${prodA} − ${Math.abs(prodB) === 1 ? '' : Math.abs(prodB)}${sq(m52_r.toString())}`;
+            const areaDisp52 = use30 ? f(prodStr, '4') : f(`(${prodStr})${sq(m52_r.toString())}`, '4');
+            const qrExpectedVal = m52_c + m52_d * Math.sqrt(m52_r);
+            const pqDisp52 = `${m52_u} + ${m52_v === 1 ? '' : m52_v}${sq(m52_r.toString())}`;
+
+            return [
+                // STAGE 1: GRAPHS & TRANSFORMATIONS
+                {
+                    stage: 1,
+                    stageName: "Graphs & Waveforms",
+                    paperRef: "Category 1 • Randomized Waveform",
+                    title: "Oscilloscope Signal Lock I",
+                    type: "wave_tuner",
+                    funcType: m1_fn,
+                    domain: [-720, 720],
+                    equationDisplay: m1_eqDisp,
+                    target: { a: m1_a, b: m1_b, c: m1_c },
+                    expectedAmplitude: m1_a,
+                    expectedPeriod: m1_period,
+                    sliderConfig: {
+                        a: { min: 1, max: 6, step: 1, init: 1, label: "Amplitude (a)" },
+                        b: { min: 1, max: 4, step: 1, init: 1, label: "Divisor (b)" },
+                        c: { min: -7, max: 5, step: 1, init: 0, label: "Midline Shift (c)" }
+                    },
+                    prompt: `Tune the oscilloscope parameters <strong>a</strong>, <strong>b</strong>, and <strong>c</strong> so your cyan waveform locks onto the target signal:
+                             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-cyan-300 text-base">
+                                ${m1_targetEq}
+                             </div>
+                             <div class="mt-2">After locking the wave, state its <strong>amplitude</strong> and <strong>period</strong>.</div>`,
+                    explanation: `Spot on! a = ${m1_a} gives an amplitude of ${m1_a}, b = ${m1_b} gives a period of 360° × ${m1_b} = ${m1_period}°, and c = ${m1_c} shifts the midline to y = ${m1_c}.`
+                },
+                {
+                    stage: 1,
+                    stageName: "Graphs & Waveforms",
+                    paperRef: "Category 1 • Randomized Frequency Wave",
+                    title: "Oscilloscope Signal Lock II",
+                    type: "wave_tuner",
+                    funcType: m2_fn,
+                    domain: m2_dom,
+                    equationDisplay: m2_eqDisp,
+                    target: { a: m2_a, b: m2_b, c: m2_c },
+                    expectedAmplitude: m2_a,
+                    expectedPeriod: m2_period,
+                    sliderConfig: {
+                        a: { min: 1, max: 6, step: 1, init: 1, label: "Amplitude (a)" },
+                        b: { min: 1, max: 4, step: 1, init: 1, label: "Frequency (b)" },
+                        c: { min: -4, max: 4, step: 1, init: 0, label: "Midline Shift (c)" }
+                    },
+                    prompt: `Lock onto the wave defined for ${m2_dom[0]}° ≤ x ≤ ${m2_dom[1]}°:
+                             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-cyan-300 text-base">
+                                ${m2_targetEq}
+                             </div>
+                             <div class="mt-2">Once matched, determine the <strong>amplitude</strong> and <strong>period</strong> of g(x).</div>`,
+                    explanation: `Waveform locked! Amplitude = |${m2_a}| = ${m2_a}, and period = 360° ÷ ${m2_b} = ${m2_period}°.`
+                },
+                {
+                    stage: 1,
+                    stageName: "Graphs & Waveforms",
+                    paperRef: "Category 1 • Randomized Graph Deduction",
+                    title: "Waveform Parameter Deduction I",
+                    type: "graph_compute_abc",
+                    funcType: m3_fn,
+                    domain: [-720, 720],
+                    equationDisplay: `y = a ${m3_fnName}(${f('x', 'b')}) + c`,
+                    target: { a: m3_a, b: m3_b, c: m3_c },
+                    prompt: `The oscilloscope displays the graph of:
+                             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-cyan-300 text-base">
+                                y = a ${m3_fnName}(${f('x', 'b')}) + c
+                             </div>
+                             <div class="mt-2">where <strong>a</strong>, <strong>b</strong>, and <strong>c</strong> are integers (a &gt; 0, b &gt; 0). Inspect the peak, trough, and cycle length on the graph to compute <strong>a</strong>, <strong>b</strong>, and <strong>c</strong>.</div>`,
+                    explanation: `Correct! Max y = ${m3_c + m3_a} and Min y = ${m3_c - m3_a}, so midline c = ${m3_c} and amplitude a = ${m3_a}. One full cycle takes ${360 * m3_b}°, so 360° × b = ${360 * m3_b}° ⇒ b = ${m3_b}.`
+                },
+                {
+                    stage: 1,
+                    stageName: "Graphs & Waveforms",
+                    paperRef: "Category 1 • Randomized Curve Deduction",
+                    title: "Waveform Parameter Deduction II",
+                    type: "graph_compute_abc",
+                    funcType: m4_fn,
+                    domain: m4_dom,
+                    equationDisplay: `y = a ${m4_fnName}(bx) + c`,
+                    target: { a: m4_a, b: m4_b, c: m4_c },
+                    prompt: `The oscilloscope displays the graph of:
+                             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-cyan-300 text-base">
+                                y = a ${m4_fnName}(bx) + c
+                             </div>
+                             <div class="mt-2">where <strong>a</strong>, <strong>b</strong>, and <strong>c</strong> are integers (a &gt; 0, b &gt; 0). Read the vertical bounds and horizontal cycle period to compute <strong>a</strong>, <strong>b</strong>, and <strong>c</strong>.</div>`,
+                    explanation: `Excellent! Max y = ${m4_c + m4_a} and Min y = ${m4_c - m4_a}, giving midline c = ${m4_c} and amplitude a = ${m4_a}. One complete cycle spans ${360 / m4_b}°, so 360° ÷ b = ${360 / m4_b}° ⇒ b = ${m4_b}.`
+                },
+
+                // STAGE 2: TRIGONOMETRIC EQUATIONS
+                {
+                    stage: 2,
+                    stageName: "Trigonometric Equations",
+                    paperRef: "Category 2 • Randomized Radian Equation",
+                    title: "Compound Reciprocal Solver (Radians)",
+                    type: "multi_input",
+                    prompt: `Solve the equation for −${f('π', '2')} &lt; θ &lt; ${f('π', '2')}, giving all <strong>${roots21.length} exact roots</strong> in terms of <strong>π</strong>:
+                             <div class="mt-2.5 p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-amber-300 text-base">
+                                ${eq21Text}
+                             </div>`,
+                    inputs: roots21.map((_, idx) => ({ label: `Root θ${idx + 1}` })),
+                    expectedValues: roots21,
+                    tolerance: 0.015,
+                    explanation: `Exact match! Simplifying gives ${trigFn21}(${multLabel21} + ${s21.label}) = ${f('4', '3')}, yielding the roots inside (−${f('π', '2')}, ${f('π', '2')}).`
+                },
+                {
+                    stage: 2,
+                    stageName: "Trigonometric Equations",
+                    paperRef: "Category 2 • Randomized Degree Equation",
+                    title: "Reciprocal Quadratic Equation (Degrees)",
+                    type: "multi_input",
+                    prompt: `Solve the equation for <strong>0° &lt; x &lt; 360°</strong> (give answers to 1 decimal place):
+                             <div class="mt-2.5 p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-amber-300 text-base">
+                                ${eq22Text}
+                             </div>`,
+                    inputs: roots22.map((_, idx) => ({ label: `Root x${idx + 1} (degrees)` })),
+                    expectedValues: roots22,
+                    tolerance: 0.25,
+                    explanation: `Spot on! Rewriting in terms of sin x and cos x and applying sin²x + cos²x = 1 gives the roots ${roots22.join('° and ')}° in (0°, 360°).`
+                },
+
+                // STAGE 3: RANDOMIZED IDENTITY PROVING QUESTIONS (3 QUESTIONS PER ATTEMPT)
+                ...proofChecks,
+
+                // STAGE 4: ELIMINATING PARAMETERS
+                {
+                    stage: 4,
+                    stageName: "Parametric Relations",
+                    paperRef: "Category 4 • Randomized Parameter Elimination",
+                    title: "Parameter Elimination Lab",
+                    type: "single_expr",
+                    prompt: m41Prompt,
+                    label: "y =",
+                    evalExpected: m41Eval,
+                    testPoints: m41Pts,
+                    explanation: m41Exp
+                },
+
+                // STAGE 5: NO-CALCULATOR SURD GEOMETRY
+                {
+                    stage: 5,
+                    stageName: "Exact Surd Geometry",
+                    paperRef: "Category 5 • Randomized Cosine Rule",
+                    title: "No-Calculator Cosine Rule Arena",
+                    type: "single_expr",
+                    prompt: `<strong>DO NOT USE A CALCULATOR.</strong>
+                             <div class="mt-2">In triangle <strong>ABC</strong>, AB = (${m51_m}${sq(use120 ? '3' : '2')} − ${m51_n}) cm, BC = (${m51_m}${sq(use120 ? '3' : '2')} + ${m51_n}) cm, and ∠ABC = ${ang51}°.</div>
+                             <div class="mt-1.5">Given cos ${ang51}° = ${cos51Label}, find the exact length of <strong>AC</strong> in simplest surd form <strong>${sq('b')}</strong>.</div>`,
+                    label: "AC (cm) =",
+                    evalExpected: () => Math.sqrt(acSqVal),
+                    testPoints: [0],
+                    explanation: `Masterful surd algebra! Applying the Cosine Rule with cos ${ang51}° = ${cos51Label} gives AC² = ${acSqVal} ⇒ AC = ${sq(acSqVal.toString())}.`
+                },
+                {
+                    stage: 5,
+                    stageName: "Exact Surd Geometry",
+                    paperRef: "Category 5 • Randomized Surd Area",
+                    title: "Surd Area & Denominator Rationalization",
+                    type: "single_expr",
+                    prompt: `<strong>DO NOT USE A CALCULATOR.</strong>
+                             <div class="mt-2">In triangle <strong>PQR</strong>, PQ = (${pqDisp52}) cm and ∠PQR = ${ang52}°.</div>
+                             <div class="mt-1.5">Given sin ${ang52}° = ${sin52Label} and the area of triangle PQR is ${areaDisp52} cm², find the exact length of <strong>QR</strong> in the form <strong>c + d${sq(m52_r.toString())}</strong>.</div>`,
+                    label: "QR (cm) =",
+                    evalExpected: () => qrExpectedVal,
+                    testPoints: [0],
+                    explanation: `Spot on! Using Area = ${f('1', '2')}(PQ)(QR) sin ${ang52}° and rationalizing the denominator gives QR = ${m52_c} ${fmtSigned(m52_d * (m52_d === 1 ? 1 : 1)).replace(/\d+/, Math.abs(m52_d) === 1 ? '' : Math.abs(m52_d).toString())}${sq(m52_r.toString())}.`
+                }
+            ];
+        }
+
+        // Dynamically generate a randomized mission set from Stage 1 to Stage 5
+        function generateRandomizedMissions() {
+            // Stage 1.1: Cosine divisor wave y = a cos(x/b) + c
+            const m1_a = pickRandom([2, 3, 4]);
+            const m1_b = pickRandom([2, 3]);
+            const m1_c = pickRandom([-5, -4, -3, -2]);
+            const m1_period = 360 * m1_b;
+
+            // Stage 1.2: Sine multiple wave y = a sin(bx) + c
+            const m2_a = pickRandom([2, 3, 4, 5]);
+            const m2_b = pickRandom([2, 3]);
+            const m2_c = pickRandom([-2, -1, 1, 2]);
+            const m2_period = 360 / m2_b;
+
+            // Stage 1.3: Graph Parameter Deduction I (y = a cos(x/b) + c)
+            const m3_a = pickRandom([2, 3, 4]);
+            const m3_b = pickRandom([2, 3]);
+            const m3_c = pickRandom([-4, -3, -2, -1]);
+
+            // Stage 1.4: Graph Parameter Deduction II (y = a cos(bx) + c)
+            const m4_a = pickRandom([2, 3, 4]);
+            const m4_b = pickRandom([2, 3, 4]);
+            const m4_c = pickRandom([-2, 0, 1, 2]);
+
+            // Stage 2.1: Compound secant equation in radians
+            const shiftOptions = [
+                { label: f('π', '6'), val: Math.PI / 6 },
+                { label: f('π', '4'), val: Math.PI / 4 },
+                { label: f('π', '3'), val: Math.PI / 3 }
+            ];
+            const s21 = pickRandom(shiftOptions);
+            const baseU21 = [-5 * Math.PI / 6, -Math.PI / 6, Math.PI / 6, 5 * Math.PI / 6];
+            const roots21 = baseU21
+                .map(u => (u - s21.val) / 2)
+                .filter(r => r > -Math.PI / 2 && r < Math.PI / 2)
+                .sort((a, b) => a - b);
+
+            // Stage 2.2: Degree equation
+            const m22_d = pickRandom([3, 4, 5]);
+            const cosTarget22 = 1 / m22_d;
+            const degRoot22 = Math.round((Math.acos(cosTarget22) * 180 / Math.PI) * 10) / 10;
+            const roots22 = [degRoot22, Math.round((360 - degRoot22) * 10) / 10].sort((a, b) => a - b);
+            const m22_p = m22_d;
+            const m22_q = (m22_d * m22_d - 1) - m22_d;
+
+            // 3 Randomized Identity Proving Check Missions
+            const proofChecks = buildRandomizedProofQuestions();
+
+            // Stage 4.1: Parameter Elimination
+            const m41_p = pickRandom([2, 3, 4, 5]);
+            const m41_m = pickRandom([1, 2, 3, 4]);
+            const m41_q = pickRandom([1, 2, 3]);
+
+            // Stage 5.1: No-Calculator Cosine Rule
+            const m51_m = pickRandom([3, 4, 5]);
+            const m51_n = pickRandom([2, 4, 6]);
+            const acSqVal = 9 * m51_m * m51_m + m51_n * m51_n;
+
+            // Stage 5.2: Surd Area & Denominator Rationalization
+            const m52_c = pickRandom([2, 3, 4]);
+            const m52_d = pickRandom([-2, -1, 1, 2]);
+            const areaNumA = 3 * m52_c + 10 * m52_d;
+            const areaNumB = 2 * m52_c + 3 * m52_d;
+            const areaSurdStr = areaNumB >= 0 ? `${areaNumA} + ${areaNumB}${sq('5')}` : `${areaNumA} − ${Math.abs(areaNumB)}${sq('5')}`;
+            const qrExpectedVal = m52_c + m52_d * Math.sqrt(5);
+
+            return [
+                // STAGE 1: GRAPHS & TRANSFORMATIONS
+                {
+                    stage: 1,
+                    stageName: "Graphs & Waveforms",
+                    paperRef: "Category 1 • Nov/23/11/Q1",
+                    title: "Oscilloscope Signal Lock I",
+                    type: "wave_tuner",
+                    funcType: "cos_div",
+                    domain: [-720, 720],
+                    equationDisplay: `y = a cos(${f('x', 'b')}) + c`,
+                    target: { a: m1_a, b: m1_b, c: m1_c },
+                    expectedAmplitude: m1_a,
+                    expectedPeriod: m1_period,
+                    sliderConfig: {
+                        a: { min: 1, max: 6, step: 1, init: 1, label: "Amplitude (a)" },
+                        b: { min: 1, max: 4, step: 1, init: 1, label: "Divisor (b)" },
+                        c: { min: -7, max: 3, step: 1, init: 0, label: "Midline Shift (c)" }
+                    },
+                    prompt: `Tune the oscilloscope parameters <strong>a</strong>, <strong>b</strong>, and <strong>c</strong> so your cyan waveform locks onto the target signal:
+                             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-cyan-300 text-base">
+                                y = ${m1_a} cos(${f('x', m1_b.toString())}) ${m1_c >= 0 ? '+ ' + m1_c : '− ' + Math.abs(m1_c)}
+                             </div>
+                             <div class="mt-2">After locking the wave, state its <strong>amplitude</strong> and <strong>period</strong>.</div>`,
+                    explanation: `Spot on! a = ${m1_a} gives an amplitude of ${m1_a}, b = ${m1_b} gives a period of 360° × ${m1_b} = ${m1_period}°, and c = ${m1_c} shifts the midline to y = ${m1_c}.`
+                },
+                {
+                    stage: 1,
+                    stageName: "Graphs & Waveforms",
+                    paperRef: "Category 1 • Jun/23/21/Q2",
+                    title: "Oscilloscope Signal Lock II",
+                    type: "wave_tuner",
+                    funcType: "sin_mul",
+                    domain: [-180, 180],
+                    equationDisplay: "y = a sin(bx) + c",
+                    target: { a: m2_a, b: m2_b, c: m2_c },
+                    expectedAmplitude: m2_a,
+                    expectedPeriod: m2_period,
+                    sliderConfig: {
+                        a: { min: 1, max: 6, step: 1, init: 1, label: "Amplitude (a)" },
+                        b: { min: 1, max: 4, step: 1, init: 1, label: "Frequency (b)" },
+                        c: { min: -4, max: 4, step: 1, init: 0, label: "Midline Shift (c)" }
+                    },
+                    prompt: `Lock onto the sine wave defined for −180° ≤ x ≤ 180°:
+                             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-cyan-300 text-base">
+                                g(x) = ${m2_a} sin(${m2_b}x) ${m2_c >= 0 ? '+ ' + m2_c : '− ' + Math.abs(m2_c)}
+                             </div>
+                             <div class="mt-2">Once matched, determine the <strong>amplitude</strong> and <strong>period</strong> of g(x).</div>`,
+                    explanation: `Waveform locked! Amplitude = |${m2_a}| = ${m2_a}, and period = 360° ÷ ${m2_b} = ${m2_period}°.`
+                },
+                {
+                    stage: 1,
+                    stageName: "Graphs & Waveforms",
+                    paperRef: "Category 1 • Nov/23/11/Q1 Style",
+                    title: "Waveform Parameter Deduction I",
+                    type: "graph_compute_abc",
+                    funcType: "cos_div",
+                    domain: [-720, 720],
+                    equationDisplay: `y = a cos(${f('x', 'b')}) + c`,
+                    target: { a: m3_a, b: m3_b, c: m3_c },
+                    prompt: `The oscilloscope displays the graph of:
+                             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-cyan-300 text-base">
+                                y = a cos(${f('x', 'b')}) + c
+                             </div>
+                             <div class="mt-2">where <strong>a</strong>, <strong>b</strong>, and <strong>c</strong> are integers (a &gt; 0, b &gt; 0). Inspect the peak, trough, and cycle length on the graph to compute <strong>a</strong>, <strong>b</strong>, and <strong>c</strong>.</div>`,
+                    explanation: `Correct! Max y = ${m3_c + m3_a} and Min y = ${m3_c - m3_a}, so midline c = ${m3_c} and amplitude a = ${m3_a}. One full cycle takes ${360 * m3_b}°, so 360° × b = ${360 * m3_b}° ⇒ b = ${m3_b}.`
+                },
+                {
+                    stage: 1,
+                    stageName: "Graphs & Waveforms",
+                    paperRef: "Category 1 • Jun/23/12/Q1 Style",
+                    title: "Waveform Parameter Deduction II",
+                    type: "graph_compute_abc",
+                    funcType: "cos_mul",
+                    domain: [-180, 180],
+                    equationDisplay: "y = a cos(bx) + c",
+                    target: { a: m4_a, b: m4_b, c: m4_c },
+                    prompt: `The oscilloscope displays the graph of:
+                             <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-cyan-300 text-base">
+                                y = a cos(bx) + c
+                             </div>
+                             <div class="mt-2">where <strong>a</strong>, <strong>b</strong>, and <strong>c</strong> are integers (a &gt; 0, b &gt; 0). Read the vertical bounds and horizontal cycle period to compute <strong>a</strong>, <strong>b</strong>, and <strong>c</strong>.</div>`,
+                    explanation: `Excellent! Max y = ${m4_c + m4_a} and Min y = ${m4_c - m4_a}, giving midline c = ${m4_c} and amplitude a = ${m4_a}. One complete cycle spans ${360 / m4_b}°, so 360° ÷ b = ${360 / m4_b}° ⇒ b = ${m4_b}.`
+                },
+
+                // STAGE 2: TRIGONOMETRIC EQUATIONS
+                {
+                    stage: 2,
+                    stageName: "Trigonometric Equations",
+                    paperRef: "Category 2 • Nov/23/12/Q5",
+                    title: "Compound Secant Solver (Radians)",
+                    type: "multi_input",
+                    prompt: `Solve the equation for −${f('π', '2')} &lt; θ &lt; ${f('π', '2')}, giving all <strong>${roots21.length} exact roots</strong> in terms of <strong>π</strong>:
+                             <div class="mt-2.5 p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-amber-300 text-base">
+                                3 sec²(2θ + ${s21.label}) = 4
+                             </div>`,
+                    inputs: roots21.map((_, idx) => ({ label: `Root θ${idx + 1}` })),
+                    expectedValues: roots21,
+                    tolerance: 0.015,
+                    explanation: `Exact match! sec²(u) = ${f('4', '3')} ⇒ cos(u) = ±${f(sq('3'), '2')}, giving u = −${f('5π', '6')}, −${f('π', '6')}, ${f('π', '6')}, ${f('5π', '6')}. Subtracting ${s21.label} and dividing by 2 yields the roots inside (−${f('π', '2')}, ${f('π', '2')}).`
+                },
+                {
+                    stage: 2,
+                    stageName: "Trigonometric Equations",
+                    paperRef: "Category 2 • Nov/23/22/Q10b",
+                    title: "Reciprocal Quadratic Equation (Degrees)",
+                    type: "multi_input",
+                    prompt: `Solve the equation for <strong>0° &lt; x &lt; 360°</strong> (give answers to 1 decimal place):
+                             <div class="mt-2.5 p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-amber-300 text-base">
+                                ${m22_p} cot x ${m22_q >= 0 ? '+ ' + m22_q : '− ' + Math.abs(m22_q)} csc x = tan x
+                             </div>`,
+                    inputs: [
+                        { label: "Root x₁ (degrees)" },
+                        { label: "Root x₂ (degrees)" }
+                    ],
+                    expectedValues: roots22,
+                    tolerance: 0.25,
+                    explanation: `Spot on! Rewriting in terms of sin x and cos x and using sin²x = 1 − cos²x leads to cos x = ${f('1', m22_d.toString())}, giving the roots ${roots22[0]}° and ${roots22[1]}° in (0°, 360°).`
+                },
+
+                // STAGE 3: RANDOMIZED IDENTITY PROVING QUESTIONS (3 QUESTIONS PER ATTEMPT)
+                ...proofChecks,
+
+                // STAGE 4: ELIMINATING PARAMETERS
+                {
+                    stage: 4,
+                    stageName: "Parametric Relations",
+                    paperRef: "Category 4 • Jun/23/12/Q6a",
+                    title: "Parameter Elimination Lab",
+                    type: "single_expr",
+                    prompt: `Eliminate the parameter <strong>θ</strong> to express <strong>y</strong> directly in terms of <strong>x</strong>:
+                             <div class="mt-2.5 p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono-math text-center text-purple-300 text-base space-y-1">
+                                <div>cot²θ = ${f('1', `y + ${m41_m}`)} &nbsp;&nbsp;and&nbsp;&nbsp; csc θ = ${m41_q === 1 ? `(x − ${m41_p})` : `${f(`x − ${m41_p}`, m41_q.toString())}`}</div>
+                             </div>`,
+                    label: "y =",
+                    evalExpected: (x) => {
+                        const cscVal = (x - m41_p) / m41_q;
+                        return (1 / (cscVal * cscVal - 1)) - m41_m;
+                    },
+                    testPoints: [m41_p + m41_q * 1.5, m41_p + m41_q * 2, m41_p + m41_q * 2.5],
+                    explanation: `Correct! Using 1 + cot²θ = csc²θ with cot²θ = ${f('1', `y + ${m41_m}`)} gives 1 + ${f('1', `y + ${m41_m}`)} = csc²θ, so y = ${f(m41_q === 1 ? '1' : (m41_q * m41_q).toString(), `(x − ${m41_p})² − ${m41_q === 1 ? '1' : (m41_q * m41_q).toString()}`)} − ${m41_m}.`
+                },
+
+                // STAGE 5: NO-CALCULATOR SURD GEOMETRY
+                {
+                    stage: 5,
+                    stageName: "Exact Surd Geometry",
+                    paperRef: "Category 5 • Jun/23/11/Q5a",
+                    title: "No-Calculator Cosine Rule Arena",
+                    type: "single_expr",
+                    prompt: `<strong>DO NOT USE A CALCULATOR.</strong>
+                             <div class="mt-2">In triangle <strong>ABC</strong>, AB = (${m51_m}${sq('3')} − ${m51_n}) cm, BC = (${m51_m}${sq('3')} + ${m51_n}) cm, and ∠ABC = 120°.</div>
+                             <div class="mt-1.5">Given cos 120° = −${f('1', '2')}, find the exact length of <strong>AC</strong> in simplest surd form <strong>${sq('b')}</strong>.</div>`,
+                    label: "AC (cm) =",
+                    evalExpected: () => Math.sqrt(acSqVal),
+                    testPoints: [0],
+                    explanation: `Masterful surd algebra! AC² = (${m51_m}${sq('3')} − ${m51_n})² + (${m51_m}${sq('3')} + ${m51_n})² − 2(${m51_m}${sq('3')} − ${m51_n})(${m51_m}${sq('3')} + ${m51_n})(−${f('1', '2')}) = ${acSqVal} ⇒ AC = ${sq(acSqVal.toString())}.`
+                },
+                {
+                    stage: 5,
+                    stageName: "Exact Surd Geometry",
+                    paperRef: "Category 5 • Jun/23/11/Q5b",
+                    title: "Surd Area & Denominator Rationalization",
+                    type: "single_expr",
+                    prompt: `<strong>DO NOT USE A CALCULATOR.</strong>
+                             <div class="mt-2">In triangle <strong>PQR</strong>, PQ = (3 + 2${sq('5')}) cm and ∠PQR = 30°.</div>
+                             <div class="mt-1.5">Given sin 30° = ${f('1', '2')} and the area of triangle PQR is ${f(areaSurdStr, '4')} cm², find the exact length of <strong>QR</strong> in the form <strong>c + d${sq('5')}</strong>.</div>`,
+                    label: "QR (cm) =",
+                    evalExpected: () => qrExpectedVal,
+                    testPoints: [0],
+                    explanation: `Spot on! Area = ${f('1', '2')}(3 + 2${sq('5')})(QR)(${f('1', '2')}) = ${f(areaSurdStr, '4')}. Rationalizing the denominator gives QR = ${m52_c} ${m52_d >= 0 ? '+ ' + (m52_d === 1 ? '' : m52_d) + sq('5') : '− ' + (Math.abs(m52_d) === 1 ? '' : Math.abs(m52_d)) + sq('5')}.`
+                }
+            ];
+        }
+
+        // Mission Database (Refreshed with randomized coefficients and proving questions every run)
+        let MISSIONS = generateRandomizedMissions();
+
+        // Global Game State
+        let currentIdx = 0;
+        let score = 0;
+        let streak = 0;
+        let maxStreak = 0;
+        let activeInputEl = null;
+        let proofChoice = null; // 'can' | 'cannot'
+        let waveState = { a: 2, b: 1, c: 0 };
+        let waveLockPhase = 1; // 1 = tune sliders, 2 = enter amplitude & period
+        let completedMissions = new Set();
+
+        // Update HUD & Stage Progress Bar
+        function updateHUD() {
+            document.getElementById('hud-score').textContent = score;
+            document.getElementById('hud-streak').textContent = streak;
+
+            const tracker = document.getElementById('stage-tracker');
+            const stages = [
+                { id: 1, name: "1. Waveforms" },
+                { id: 2, name: "2. Equations" },
+                { id: 3, name: "3. Proofs" },
+                { id: 4, name: "4. Parametric" },
+                { id: 5, name: "5. Surd Geometry" }
+            ];
+            const currentStage = MISSIONS[currentIdx] ? MISSIONS[currentIdx].stage : 5;
+
+            tracker.innerHTML = stages.map(s => {
+                const isActive = s.id === currentStage;
+                const isDone = s.id < currentStage;
+                let cls = "px-2.5 py-1 rounded-md border whitespace-nowrap transition ";
+                if (isActive) cls += "bg-cyan-500/20 border-cyan-400 text-cyan-300 font-bold";
+                else if (isDone) cls += "bg-emerald-500/15 border-emerald-500/40 text-emerald-300";
+                else cls += "bg-slate-900 border-slate-800 text-slate-500";
+                return `<div class="${cls}">${isDone ? '<i class="fa-solid fa-check mr-1"></i>' : ''}${s.name}</div>`;
+            }).join('<i class="fa-solid fa-chevron-right text-slate-700 text-[10px]"></i>');
+        }
+
+        function startGame() {
+            playSound('click');
+            MISSIONS = generateRandomizedMissions();
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('victory-screen').classList.add('hidden');
+            document.getElementById('mission-screen').classList.remove('hidden');
+            currentIdx = 0;
+            score = 0;
+            streak = 0;
+            maxStreak = 0;
+            completedMissions.clear();
+            loadMission(0);
+        }
+
+        function resetGame() {
+            startGame();
+        }
+
+        function toggleFormulaModal() {
+            playSound('click');
+            const modal = document.getElementById('formula-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function insertSymbol(sym) {
+            playSound('click');
+            if (!activeInputEl) return;
+            const start = activeInputEl.selectionStart || activeInputEl.value.length;
+            const end = activeInputEl.selectionEnd || activeInputEl.value.length;
+            const val = activeInputEl.value;
+            activeInputEl.value = val.slice(0, start) + sym + val.slice(end);
+            activeInputEl.focus();
+            const cursor = sym === '√(' ? start + 2 : start + sym.length;
+            activeInputEl.setSelectionRange(cursor, cursor);
+        }
+
+        function setActiveInput(el) {
+            activeInputEl = el;
+        }
+
+        // Build Expanded Interactive Drawing & Text Annotation Workspace
+        function buildAnnotationPad(storageKey) {
+            const savedText = localStorage.getItem(storageKey + '_txt') || '';
+            return `
+                <div class="mt-2 pt-3 border-t border-slate-800/90 flex flex-col flex-grow">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-mono-math text-cyan-300 uppercase flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen-nib"></i> Freehand Working &amp; Sketchpad
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="setPenColor('#38bdf8')" title="Cyan Ink" class="w-5 h-5 rounded-full bg-sky-400 border border-white/60 hover:scale-110 transition"></button>
+                            <button type="button" onclick="setPenColor('#fbbf24')" title="Amber Ink" class="w-5 h-5 rounded-full bg-amber-400 border border-white/60 hover:scale-110 transition"></button>
+                            <button type="button" onclick="setPenColor('#34d399')" title="Emerald Ink" class="w-5 h-5 rounded-full bg-emerald-400 border border-white/60 hover:scale-110 transition"></button>
+                            <button type="button" onclick="setPenColor('eraser')" title="Eraser" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-mono-math border border-slate-700">
+                                <i class="fa-solid fa-eraser"></i>
+                            </button>
+                            <button type="button" onclick="clearNoteCanvas('${storageKey}')" title="Clear Drawing" class="px-2 py-0.5 rounded bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 text-[11px] font-mono-math border border-rose-800/60">
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="relative w-full h-[380px] sm:h-[460px] bg-slate-900/90 rounded-lg border border-slate-800 overflow-hidden mb-3">
+                        <canvas id="note-drawing-canvas" class="scratch-canvas w-full h-full"></canvas>
+                    </div>
+
+                    <textarea id="annotation-pad" rows="4" oninput="saveAnnotationText('${storageKey}', this.value)"
+                              placeholder=""
+                              class="w-full bg-slate-900/70 text-slate-100 font-mono-math text-xs sm:text-sm p-3 rounded-lg border border-slate-800 focus:border-cyan-500 focus:outline-none resize-y leading-relaxed">${savedText}</textarea>
+                </div>
+            `;
+        }
+
+        function saveAnnotationText(key, val) {
+            try {
+                localStorage.setItem(key + '_txt', val);
+            } catch (e) {}
+        }
+
+        let currentPenStyle = '#38bdf8';
+        let isEraser = false;
+
+        function setPenColor(color) {
+            playSound('click');
+            if (color === 'eraser') {
+                isEraser = true;
+            } else {
+                isEraser = false;
+                currentPenStyle = color;
+            }
+        }
+
+        function initNoteCanvas(storageKey) {
+            const canvas = document.getElementById('note-drawing-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.max(300, rect.width) * dpr;
+            canvas.height = Math.max(200, rect.height) * dpr;
+            ctx.scale(dpr, dpr);
+
+            // Restore saved stroke image if available
+            const savedDataUrl = localStorage.getItem(storageKey + '_img');
+            if (savedDataUrl) {
+                const img = new Image();
+                img.onload = () => {
+                    ctx.drawImage(img, 0, 0, rect.width, rect.height);
+                };
+                img.src = savedDataUrl;
+            }
+
+            let drawing = false;
+            let lastX = 0;
+            let lastY = 0;
+
+            function getCoords(e) {
+                const r = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: clientX - r.left,
+                    y: clientY - r.top
+                };
+            }
+
+            function startDraw(e) {
+                e.preventDefault();
+                drawing = true;
+                const pos = getCoords(e);
+                lastX = pos.x;
+                lastY = pos.y;
+            }
+
+            function draw(e) {
+                if (!drawing) return;
+                e.preventDefault();
+                const pos = getCoords(e);
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(pos.x, pos.y);
+                if (isEraser) {
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.lineWidth = 18;
+                } else {
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.strokeStyle = currentPenStyle;
+                    ctx.lineWidth = 2.4;
+                }
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+                lastX = pos.x;
+                lastY = pos.y;
+            }
+
+            function endDraw() {
+                if (!drawing) return;
+                drawing = false;
+                ctx.globalCompositeOperation = 'source-over';
+                try {
+                    localStorage.setItem(storageKey + '_img', canvas.toDataURL());
+                } catch (e) {}
+            }
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', draw);
+            window.addEventListener('mouseup', endDraw);
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', draw, { passive: false });
+            window.addEventListener('touchend', endDraw);
+        }
+
+        function clearNoteCanvas(storageKey) {
+            playSound('click');
+            const canvas = document.getElementById('note-drawing-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            try {
+                localStorage.removeItem(storageKey + '_img');
+            } catch (e) {}
+        }
+
+        // Render Current Mission
+        function loadMission(idx) {
+            currentIdx = idx;
+            updateHUD();
+            const m = MISSIONS[idx];
+
+            // Reset UI states
+            document.getElementById('feedback-banner').classList.add('hidden');
+            document.getElementById('symbolic-keypad-bar').classList.add('hidden');
+            activeInputEl = null;
+            proofChoice = null;
+            waveLockPhase = 1;
+
+            document.getElementById('mission-badge').textContent = `STAGE ${m.stage} • ${m.stageName.toUpperCase()}`;
+            document.getElementById('mission-paper-ref').textContent = m.paperRef;
+            document.getElementById('mission-title').textContent = m.title;
+            document.getElementById('mission-counter').textContent = `Mission ${idx + 1} / ${MISSIONS.length}`;
+
+            const promptPanel = document.getElementById('mission-prompt-panel');
+            const controlPanel = document.getElementById('mission-control-panel');
+
+            if (m.type === 'wave_tuner') {
+                waveState = {
+                    a: m.sliderConfig.a.init,
+                    b: m.sliderConfig.b.init,
+                    c: m.sliderConfig.c.init
+                };
+                promptPanel.innerHTML = `
+                    <div class="flex flex-col justify-start gap-4 h-full">
+                        <div>
+                            <div class="text-xs font-mono-math text-cyan-400 uppercase mb-1.5">Mission Objective</div>
+                            <div class="text-sm text-slate-200 leading-relaxed">${m.prompt}</div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800 space-y-2.5">
+                            <div class="text-xs font-mono-math text-amber-400 uppercase">Step 1: Waveform Controls</div>
+                            ${['a', 'b', 'c'].map(param => `
+                                <div class="bg-slate-950/90 p-2.5 rounded-xl border border-slate-800">
+                                    <div class="flex justify-between text-xs font-mono-math mb-1">
+                                        <span class="text-slate-300">${m.sliderConfig[param].label}</span>
+                                        <span id="val-${param}" class="text-cyan-400 font-bold text-sm">${waveState[param]}</span>
+                                    </div>
+                                    <input type="range" id="slider-${param}"
+                                           min="${m.sliderConfig[param].min}"
+                                           max="${m.sliderConfig[param].max}"
+                                           step="${m.sliderConfig[param].step}"
+                                           value="${waveState[param]}"
+                                           oninput="updateWaveSlider('${param}', this.value)"
+                                           class="w-full">
+                                </div>
+                            `).join('')}
+
+                            <!-- Step 2: Unlocked once wave matches -->
+                            <div id="wave-props-box" class="hidden pt-2.5 border-t border-emerald-500/30 space-y-2">
+                                <div class="text-xs font-mono-math text-emerald-400 uppercase flex items-center gap-1.5">
+                                    <i class="fa-solid fa-lock-open"></i> Step 2: Wave Locked! Enter Properties
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div class="bg-slate-950 p-2.5 rounded-xl border border-emerald-500/40">
+                                        <label class="block text-[11px] font-mono-math text-slate-400 mb-1">Amplitude</label>
+                                        <input type="number" id="wave-amp-input" value="" autocomplete="off"
+                                               class="w-full bg-transparent text-white font-mono-math text-base font-bold focus:outline-none">
+                                    </div>
+                                    <div class="bg-slate-950 p-2.5 rounded-xl border border-emerald-500/40">
+                                        <label class="block text-[11px] font-mono-math text-slate-400 mb-1">Period (degrees)</label>
+                                        <input type="number" id="wave-period-input" value="" autocomplete="off"
+                                               class="w-full bg-transparent text-white font-mono-math text-base font-bold focus:outline-none">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button id="wave-submit-btn" onclick="checkAnswer()" class="neon-btn w-full py-3 rounded-xl font-bold text-white text-sm tracking-wide">
+                                <i class="fa-solid fa-satellite-dish mr-2"></i>VERIFY SIGNAL LOCK
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                controlPanel.innerHTML = `
+                    <div class="flex flex-col h-full justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono-math">
+                            <span class="flex items-center gap-2 text-amber-400"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span> Target Signal</span>
+                            <span class="flex items-center gap-2 text-cyan-400"><span class="w-3 h-0.5 bg-cyan-400 inline-block"></span> Your Waveform</span>
+                        </div>
+                        <div class="relative w-full h-[340px] sm:h-[420px] bg-slate-950 rounded-xl border border-slate-800 overflow-hidden mb-3">
+                            <canvas id="oscilloscope-canvas"></canvas>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 font-mono-math text-center text-sm text-cyan-300">
+                            ${m.equationDisplay}
+                        </div>
+                    </div>
+                `;
+                setTimeout(drawOscilloscope, 30);
+
+            } else if (m.type === 'graph_compute_abc') {
+                promptPanel.innerHTML = `
+                    <div class="flex flex-col justify-start gap-4 h-full">
+                        <div>
+                            <div class="text-xs font-mono-math text-cyan-400 uppercase mb-1.5">Graph Parameter Deduction</div>
+                            <div class="text-sm text-slate-200 leading-relaxed">${m.prompt}</div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800">
+                            <div class="text-xs font-mono-math text-amber-400 uppercase mb-2.5">Computed Integer Constants</div>
+                            <div class="grid grid-cols-3 gap-2.5 mb-3">
+                                <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 focus-within:border-cyan-400 transition">
+                                    <label class="block text-xs font-mono-math text-cyan-300 mb-1">a =</label>
+                                    <input type="number" id="abc-a" value="" autocomplete="off"
+                                           class="w-full bg-transparent text-white font-mono-math text-lg font-bold focus:outline-none">
+                                </div>
+                                <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 focus-within:border-cyan-400 transition">
+                                    <label class="block text-xs font-mono-math text-cyan-300 mb-1">b =</label>
+                                    <input type="number" id="abc-b" value="" autocomplete="off"
+                                           class="w-full bg-transparent text-white font-mono-math text-lg font-bold focus:outline-none">
+                                </div>
+                                <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 focus-within:border-cyan-400 transition">
+                                    <label class="block text-xs font-mono-math text-cyan-300 mb-1">c =</label>
+                                    <input type="number" id="abc-c" value="" autocomplete="off"
+                                           class="w-full bg-transparent text-white font-mono-math text-lg font-bold focus:outline-none">
+                                </div>
+                            </div>
+                            <button onclick="checkAnswer()" class="neon-btn w-full py-3 rounded-xl font-bold text-white text-sm tracking-wide">
+                                <i class="fa-solid fa-check-double mr-2"></i>VERIFY CONSTANTS a, b, c
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                controlPanel.innerHTML = `
+                    <div class="flex flex-col h-full justify-between">
+                        <div class="flex items-center justify-between gap-2 mb-3 text-xs font-mono-math">
+                            <span class="flex items-center gap-2 text-cyan-400"><span class="w-3 h-0.5 bg-cyan-400 inline-block"></span> Given Curve</span>
+                            <span class="text-slate-400">Read Grid &amp; Axis Intercepts</span>
+                        </div>
+                        <div class="relative w-full h-[340px] sm:h-[420px] bg-slate-950 rounded-xl border border-slate-800 overflow-hidden mb-3">
+                            <canvas id="oscilloscope-canvas"></canvas>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 font-mono-math text-center text-sm text-cyan-300">
+                            ${m.equationDisplay}
+                        </div>
+                    </div>
+                `;
+                setTimeout(() => {
+                    drawOscilloscope();
+                    const first = document.getElementById('abc-a');
+                    if (first) first.focus();
+                }, 40);
+
+            } else if (m.type === 'multi_input') {
+                document.getElementById('symbolic-keypad-bar').classList.remove('hidden');
+                const noteKey = `trig_0606_note_m${idx}`;
+                promptPanel.innerHTML = `
+                    <div class="flex flex-col justify-start gap-4 h-full">
+                        <div>
+                            <div class="text-xs font-mono-math text-cyan-400 uppercase mb-1.5">Problem Specification</div>
+                            <div class="text-sm text-slate-200 leading-relaxed">${m.prompt}</div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800">
+                            <div class="text-xs font-mono-math text-amber-400 uppercase mb-2.5">Exact Solution Console</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+                                ${m.inputs.map((inp, i) => `
+                                    <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 focus-within:border-cyan-400 transition">
+                                        <label class="block text-[11px] font-mono-math text-slate-400 mb-1">${inp.label}</label>
+                                        <input type="text" id="multi-ans-${i}" value="" onfocus="setActiveInput(this)" autocomplete="off"
+                                               class="w-full bg-transparent text-white font-mono-math text-base focus:outline-none">
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <button onclick="checkAnswer()" class="neon-btn w-full py-3 rounded-xl font-bold text-white text-sm tracking-wide">
+                                <i class="fa-solid fa-check-double mr-2"></i>TRANSMIT SOLUTIONS
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                controlPanel.innerHTML = `
+                    <div class="flex flex-col h-full">
+                        <div class="text-xs font-mono-math text-cyan-400 uppercase mb-1">Workspace &amp; Working</div>
+                        ${buildAnnotationPad(noteKey)}
+                    </div>
+                `;
+                initNoteCanvas(noteKey);
+                setTimeout(() => {
+                    const first = document.getElementById('multi-ans-0');
+                    if (first) { first.focus(); activeInputEl = first; }
+                }, 50);
+
+            } else if (m.type === 'proof_check') {
+                const noteKey = `trig_0606_note_m${idx}`;
+                promptPanel.innerHTML = `
+                    <div class="flex flex-col justify-start gap-4 h-full">
+                        <div>
+                            <div class="text-xs font-mono-math text-cyan-400 uppercase mb-1.5">Identity Proving Check</div>
+                            <div class="text-sm text-slate-200 leading-relaxed">${m.prompt}</div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800 space-y-2.5">
+                            <div class="text-xs font-mono-math text-amber-400 uppercase">Tick One Box:</div>
+
+                            <div id="box-can-prove" onclick="selectProofTick('can')" class="proof-check-box p-3.5 rounded-xl flex items-center gap-3">
+                                <input id="tick-can" type="checkbox" class="w-4 h-4 accent-emerald-400 pointer-events-none">
+                                <span class="font-semibold text-sm text-emerald-300">I can prove</span>
+                            </div>
+
+                            <div id="box-cannot-prove" onclick="selectProofTick('cannot')" class="proof-check-box p-3.5 rounded-xl flex items-center gap-3">
+                                <input id="tick-cannot" type="checkbox" class="w-4 h-4 accent-amber-400 pointer-events-none">
+                                <span class="font-semibold text-sm text-amber-300">I cannot prove</span>
+                            </div>
+
+                            <button onclick="checkAnswer()" class="neon-btn w-full py-3 rounded-xl font-bold text-white text-sm tracking-wide mt-2">
+                                <i class="fa-solid fa-check mr-2"></i>CONFIRM SELECTION
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                controlPanel.innerHTML = `
+                    <div class="flex flex-col h-full">
+                        <div class="text-xs font-mono-math text-cyan-400 uppercase mb-1">Workspace &amp; Working</div>
+                        ${buildAnnotationPad(noteKey)}
+                    </div>
+                `;
+                initNoteCanvas(noteKey);
+
+            } else if (m.type === 'single_expr') {
+                document.getElementById('symbolic-keypad-bar').classList.remove('hidden');
+                const noteKey = `trig_0606_note_m${idx}`;
+                promptPanel.innerHTML = `
+                    <div class="flex flex-col justify-start gap-4 h-full">
+                        <div>
+                            <div class="text-xs font-mono-math text-cyan-400 uppercase mb-1.5">Analytical Challenge</div>
+                            <div class="text-sm text-slate-200 leading-relaxed">${m.prompt}</div>
+                            ${m.stage === 5 ? renderTriangleDiagram(idx) : ''}
+                        </div>
+                        <div class="pt-3 border-t border-slate-800">
+                            <div class="text-xs font-mono-math text-amber-400 uppercase mb-2">Exact Symbolic Answer</div>
+                            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 focus-within:border-cyan-400 transition mb-3">
+                                <label class="block text-xs font-mono-math text-cyan-300 mb-1">${m.label}</label>
+                                <input type="text" id="single-ans-input" value="" onfocus="setActiveInput(this)" autocomplete="off"
+                                       class="w-full bg-transparent text-white font-mono-math text-lg focus:outline-none">
+                            </div>
+                            <button onclick="checkAnswer()" class="neon-btn w-full py-3 rounded-xl font-bold text-white text-sm tracking-wide">
+                                <i class="fa-solid fa-check mr-2"></i>SUBMIT EXACT ANSWER
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                controlPanel.innerHTML = `
+                    <div class="flex flex-col h-full">
+                        <div class="text-xs font-mono-math text-cyan-400 uppercase mb-1">Workspace &amp; Working</div>
+                        ${buildAnnotationPad(noteKey)}
+                    </div>
+                `;
+                initNoteCanvas(noteKey);
+                setTimeout(() => {
+                    const inp = document.getElementById('single-ans-input');
+                    if (inp) { inp.focus(); activeInputEl = inp; }
+                }, 50);
+            }
+        }
+
+        // Toggle between "I can prove" and "I cannot prove" checkboxes
+        function selectProofTick(choice) {
+            playSound('click');
+            const canBox = document.getElementById('box-can-prove');
+            const cannotBox = document.getElementById('box-cannot-prove');
+            const tickCan = document.getElementById('tick-can');
+            const tickCannot = document.getElementById('tick-cannot');
+
+            if (proofChoice === choice) {
+                proofChoice = null;
+                tickCan.checked = false;
+                tickCannot.checked = false;
+                canBox.classList.remove('checked-can');
+                cannotBox.classList.remove('checked-cannot');
+                return;
+            }
+
+            proofChoice = choice;
+            if (choice === 'can') {
+                tickCan.checked = true;
+                tickCannot.checked = false;
+                canBox.classList.add('checked-can');
+                cannotBox.classList.remove('checked-cannot');
+            } else {
+                tickCan.checked = false;
+                tickCannot.checked = true;
+                cannotBox.classList.add('checked-cannot');
+                canBox.classList.remove('checked-can');
+            }
+        }
+
+        // SVG Triangle Diagram Generator for Stage 5
+        function renderTriangleDiagram(idx) {
+            const m = MISSIONS[idx];
+            if (m.title.includes("Cosine Rule")) {
+                const angleMatch = m.prompt.match(/∠ABC = (\d+)°/);
+                const angLabel = angleMatch ? `${angleMatch[1]}°` : '120°';
+                const sideMatch = m.prompt.match(/AB = \(([^)]+)\) cm, BC = \(([^)]+)\) cm/);
+                const abLabel = sideMatch ? sideMatch[1] : 'AB';
+                const bcLabel = sideMatch ? sideMatch[2] : 'BC';
+                return `
+                    <div class="mt-3 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 flex justify-center">
+                        <svg viewBox="0 0 300 145" class="w-full max-w-[280px] h-auto">
+                            <polygon points="95,26 42,118 258,118" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="2"/>
+                            <path d="M 82,49 A 25,25 0 0,0 118,26" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                            <text x="98" y="50" fill="#fbbf24" font-size="11" font-family="monospace">${angLabel}</text>
+                            <text x="90" y="18" fill="#e2e8f0" font-size="12" font-weight="bold">B</text>
+                            <text x="26" y="125" fill="#e2e8f0" font-size="12" font-weight="bold">A</text>
+                            <text x="264" y="125" fill="#e2e8f0" font-size="12" font-weight="bold">C</text>
+                            <text x="8" y="72" fill="#94a3b8" font-size="9.5" font-family="monospace">${abLabel}</text>
+                            <text x="172" y="68" fill="#94a3b8" font-size="9.5" font-family="monospace">${bcLabel}</text>
+                            <text x="136" y="133" fill="#34d399" font-size="11" font-family="monospace">AC = ?</text>
+                        </svg>
+                    </div>
+                `;
+            } else {
+                const angMatch = m.prompt.match(/∠PQR = (\d+)°/);
+                const angLabel = angMatch ? `${angMatch[1]}°` : '30°';
+                const pqMatch = m.prompt.match(/PQ = \(([^)]+)\) cm/);
+                const pqLabel = pqMatch ? pqMatch[1] : 'PQ';
+                return `
+                    <div class="mt-3 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 flex justify-center">
+                        <svg viewBox="0 0 300 145" class="w-full max-w-[280px] h-auto">
+                            <polygon points="160,22 45,118 245,118" fill="rgba(52,211,153,0.08)" stroke="#34d399" stroke-width="2"/>
+                            <path d="M 70,118 A 25,25 0 0,0 64,101" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                            <text x="77" y="110" fill="#fbbf24" font-size="11" font-family="monospace">${angLabel}</text>
+                            <text x="158" y="15" fill="#e2e8f0" font-size="12" font-weight="bold">P</text>
+                            <text x="28" y="125" fill="#e2e8f0" font-size="12" font-weight="bold">Q</text>
+                            <text x="250" y="125" fill="#e2e8f0" font-size="12" font-weight="bold">R</text>
+                            <text x="28" y="66" fill="#94a3b8" font-size="9.5" font-family="monospace">${pqLabel}</text>
+                            <text x="132" y="133" fill="#38bdf8" font-size="11" font-family="monospace">QR = ?</text>
+                        </svg>
+                    </div>
+                `;
+            }
+        }
+
+        // Oscilloscope Slider Interaction & Crisp Axis Drawing
+        function updateWaveSlider(param, val) {
+            if (waveLockPhase !== 1) return;
+            waveState[param] = parseFloat(val);
+            document.getElementById(`val-${param}`).textContent = val;
+            drawOscilloscope();
+        }
+
+        function drawOscilloscope() {
+            const canvas = document.getElementById('oscilloscope-canvas');
+            if (!canvas) return;
+            const m = MISSIONS[currentIdx];
+            if (m.type !== 'wave_tuner' && m.type !== 'graph_compute_abc') return;
+
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            const W = rect.width;
+            const H = rect.height;
+            ctx.clearRect(0, 0, W, H);
+
+            const [xMin, xMax] = m.domain;
+            const yMin = -9;
+            const yMax = 7;
+
+            const padLeft = 38;
+            const padRight = 24;
+            const padTop = 22;
+            const padBottom = 26;
+            const plotW = W - padLeft - padRight;
+            const plotH = H - padTop - padBottom;
+
+            const mapX = deg => padLeft + ((deg - xMin) / (xMax - xMin)) * plotW;
+            const mapY = y => padTop + ((yMax - y) / (yMax - yMin)) * plotH;
+
+            // Subtle Grid Lines
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+            ctx.lineWidth = 1;
+            ctx.font = '10px "JetBrains Mono", monospace';
+
+            // Horizontal grid & Y-axis numerical labels
+            for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
+                const py = mapY(y);
+                ctx.beginPath();
+                ctx.moveTo(padLeft, py);
+                ctx.lineTo(W - padRight, py);
+                ctx.stroke();
+
+                if (y !== 0) {
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.textAlign = 'right';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(y.toString(), padLeft - 8, py);
+                }
+            }
+
+            // Vertical grid & X-axis numerical labels
+            const stepDeg = (xMax - xMin) > 600 ? 180 : 60;
+            for (let deg = xMin; deg <= xMax; deg += stepDeg) {
+                const px = mapX(deg);
+                ctx.beginPath();
+                ctx.moveTo(px, padTop);
+                ctx.lineTo(px, H - padBottom);
+                ctx.stroke();
+
+                if (deg !== 0) {
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    const yZeroPos = mapY(0);
+                    const labelY = (yZeroPos >= padTop && yZeroPos <= H - padBottom - 16) ? yZeroPos + 7 : H - padBottom + 6;
+                    ctx.fillText(`${deg}°`, px, labelY);
+                }
+            }
+
+            // Bold Primary X and Y Axes with Arrowheads
+            const xAxisY = mapY(0);
+            const yAxisX = mapX(0);
+
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 2;
+
+            ctx.beginPath();
+            ctx.moveTo(padLeft - 4, xAxisY);
+            ctx.lineTo(W - padRight + 8, xAxisY);
+            ctx.stroke();
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.beginPath();
+            ctx.moveTo(W - padRight + 12, xAxisY);
+            ctx.lineTo(W - padRight + 4, xAxisY - 4);
+            ctx.lineTo(W - padRight + 4, xAxisY + 4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.font = 'bold 12px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('x', W - padRight + 14, xAxisY);
+
+            ctx.beginPath();
+            ctx.moveTo(yAxisX, H - padBottom + 4);
+            ctx.lineTo(yAxisX, padTop - 8);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(yAxisX, padTop - 12);
+            ctx.lineTo(yAxisX - 4, padTop - 4);
+            ctx.lineTo(yAxisX + 4, padTop - 4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText('y', yAxisX, padTop - 13);
+
+            ctx.font = '10px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#cbd5e1';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'top';
+            ctx.fillText('0', yAxisX - 6, xAxisY + 5);
+
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.5;
+            for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
+                if (y === 0) continue;
+                const py = mapY(y);
+                ctx.beginPath();
+                ctx.moveTo(yAxisX - 4, py);
+                ctx.lineTo(yAxisX + 4, py);
+                ctx.stroke();
+            }
+            for (let deg = xMin; deg <= xMax; deg += stepDeg) {
+                if (deg === 0) continue;
+                const px = mapX(deg);
+                ctx.beginPath();
+                ctx.moveTo(px, xAxisY - 4);
+                ctx.lineTo(px, xAxisY + 4);
+                ctx.stroke();
+            }
+
+            const evalWave = (deg, params) => {
+                const rad = (deg * Math.PI) / 180;
+                if (m.funcType === 'cos_div') {
+                    return params.a * Math.cos(rad / params.b) + params.c;
+                } else if (m.funcType === 'sin_div') {
+                    return params.a * Math.sin(rad / params.b) + params.c;
+                } else if (m.funcType === 'cos_mul') {
+                    return params.a * Math.cos(rad * params.b) + params.c;
+                } else {
+                    return params.a * Math.sin(rad * params.b) + params.c;
+                }
+            };
+
+            if (m.type === 'wave_tuner') {
+                ctx.save();
+                ctx.setLineDash([6, 5]);
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                for (let deg = xMin; deg <= xMax; deg += 2) {
+                    const px = mapX(deg);
+                    const py = mapY(evalWave(deg, m.target));
+                    if (deg === xMin) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.save();
+                ctx.strokeStyle = '#38bdf8';
+                ctx.shadowColor = 'rgba(56, 189, 248, 0.65)';
+                ctx.shadowBlur = 10;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let deg = xMin; deg <= xMax; deg += 2) {
+                    const px = mapX(deg);
+                    const py = mapY(evalWave(deg, waveState));
+                    if (deg === xMin) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+                ctx.restore();
+            } else {
+                ctx.save();
+                ctx.strokeStyle = '#38bdf8';
+                ctx.shadowColor = 'rgba(56, 189, 248, 0.55)';
+                ctx.shadowBlur = 8;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let deg = xMin; deg <= xMax; deg += 1.5) {
+                    const px = mapX(deg);
+                    const py = mapY(evalWave(deg, m.target));
+                    if (deg === xMin) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        window.addEventListener('resize', drawOscilloscope);
+
+        // Answer Verification Engine
+        function checkAnswer() {
+            const m = MISSIONS[currentIdx];
+            let isCorrect = false;
+            let customErrorMsg = "";
+
+            if (m.type === 'proof_check') {
+                if (!proofChoice) {
+                    showFeedback(false, "Please tick either <strong>I can prove</strong> or <strong>I cannot prove</strong> first.");
+                    return;
+                }
+                if (proofChoice === 'can') {
+                    showFeedback(true, m.explanation);
+                } else {
+                    showFeedback(false, `<div class="mb-2 font-semibold text-amber-300">Here is the complete working:</div>${m.workingHtml}`);
+                }
+                return;
+            }
+
+            if (m.type === 'wave_tuner') {
+                if (waveLockPhase === 1) {
+                    const matchedWave = (waveState.a === m.target.a && waveState.b === m.target.b && waveState.c === m.target.c);
+                    if (!matchedWave) {
+                        isCorrect = false;
+                        const diffs = [];
+                        if (waveState.a !== m.target.a) diffs.push(`amplitude a (currently ${waveState.a}, compare peak-to-trough height ÷ 2)`);
+                        if (waveState.b !== m.target.b) diffs.push(`frequency b (currently ${waveState.b}, check how many degrees one full cycle spans)`);
+                        if (waveState.c !== m.target.c) diffs.push(`vertical shift c (currently ${waveState.c}, check the horizontal midline halfway between max and min)`);
+                        customErrorMsg = `Signal misaligned — check ${diffs.join('; ')}.`;
+                    } else {
+                        playSound('success');
+                        waveLockPhase = 2;
+                        ['a', 'b', 'c'].forEach(p => {
+                            const sl = document.getElementById(`slider-${p}`);
+                            if (sl) sl.disabled = true;
+                        });
+                        document.getElementById('wave-props-box').classList.remove('hidden');
+                        const btn = document.getElementById('wave-submit-btn');
+                        btn.innerHTML = `<i class="fa-solid fa-check mr-2"></i>VERIFY AMPLITUDE & PERIOD`;
+                        document.getElementById('feedback-banner').classList.add('hidden');
+                        setTimeout(() => {
+                            const ampInp = document.getElementById('wave-amp-input');
+                            if (ampInp) ampInp.focus();
+                        }, 50);
+                        return;
+                    }
+                } else {
+                    const ampVal = parseFloat(document.getElementById('wave-amp-input').value);
+                    const perVal = parseFloat(document.getElementById('wave-period-input').value);
+                    if (isNaN(ampVal) || isNaN(perVal)) {
+                        isCorrect = false;
+                        customErrorMsg = "Enter numerical values for both the amplitude and the period (in degrees).";
+                    } else {
+                        const ampOk = Math.abs(ampVal - m.expectedAmplitude) < 0.01;
+                        const perOk = Math.abs(perVal - m.expectedPeriod) < 0.01;
+                        isCorrect = ampOk && perOk;
+                        if (!isCorrect) {
+                            const issues = [];
+                            if (!ampOk) issues.push(`Amplitude ${ampVal} is incorrect`);
+                            if (!perOk) issues.push(`Period ${perVal}° is incorrect`);
+                            customErrorMsg = issues.join('. ') + '.';
+                        }
+                    }
+                }
+            } else if (m.type === 'graph_compute_abc') {
+                const aVal = parseInt(document.getElementById('abc-a').value, 10);
+                const bVal = parseInt(document.getElementById('abc-b').value, 10);
+                const cVal = parseInt(document.getElementById('abc-c').value, 10);
+                if (isNaN(aVal) || isNaN(bVal) || isNaN(cVal)) {
+                    customErrorMsg = "Enter integer values for a, b, and c.";
+                } else {
+                    isCorrect = (aVal === m.target.a && bVal === m.target.b && cVal === m.target.c);
+                    if (!isCorrect) {
+                        customErrorMsg = "Check your graph readings for max/min y-values and one full cycle length.";
+                    }
+                }
+            } else if (m.type === 'multi_input') {
+                const rawInputs = m.inputs.map((_, i) => document.getElementById(`multi-ans-${i}`).value.trim());
+                const userVals = rawInputs.map(val => evaluateMathString(val));
+                if (userVals.some(v => isNaN(v))) {
+                    customErrorMsg = "One or more input boxes are empty or invalid. Enter exact expressions (e.g. −π/12) or decimals.";
+                } else {
+                    const tol = m.tolerance || 0.015;
+                    const remaining = [...m.expectedValues];
+                    let matchedCount = 0;
+                    userVals.forEach((uv) => {
+                        const matchIdx = remaining.findIndex(ev => Math.abs(uv - ev) <= tol);
+                        if (matchIdx > -1) {
+                            remaining.splice(matchIdx, 1);
+                            matchedCount++;
+                        }
+                    });
+                    isCorrect = (matchedCount === m.expectedValues.length);
+                    if (!isCorrect) {
+                        customErrorMsg = `Matched ${matchedCount} of ${m.expectedValues.length} roots. Check all quadrants and domain range.`;
+                    }
+                }
+            } else if (m.type === 'single_expr') {
+                const raw = document.getElementById('single-ans-input').value.trim();
+                const sampleVal = evaluateMathString(raw, m.testPoints[0]);
+                if (isNaN(sampleVal)) {
+                    customErrorMsg = "Invalid mathematical syntax. Check brackets, operators, or use the keypad symbols.";
+                } else {
+                    isCorrect = m.testPoints.every(pt => {
+                        const uVal = evaluateMathString(raw, pt);
+                        const eVal = m.evalExpected(pt);
+                        return !isNaN(uVal) && Math.abs(uVal - eVal) < 0.015;
+                    });
+                    if (!isCorrect) {
+                        customErrorMsg = `Your expression "${raw}" does not match the required value. Check your identity substitution and signs.`;
+                    }
+                }
+            }
+
+            showFeedback(isCorrect, isCorrect ? m.explanation : customErrorMsg);
+        }
+
+        function showFeedback(success, message) {
+            const banner = document.getElementById('feedback-banner');
+            const icon = document.getElementById('feedback-icon');
+            const heading = document.getElementById('feedback-heading');
+            const text = document.getElementById('feedback-text');
+            const actions = document.getElementById('feedback-actions');
+
+            banner.classList.remove('hidden', 'bg-emerald-950/80', 'border-emerald-500/50', 'bg-rose-950/80', 'border-rose-500/50');
+            icon.classList.remove('bg-emerald-500/20', 'text-emerald-400', 'bg-rose-500/20', 'text-rose-400');
+
+            const isLast = currentIdx >= MISSIONS.length - 1;
+            const nextBtnLabel = isLast ? 'FINISH & VIEW SCORE' : 'NEXT MISSION';
+
+            if (success) {
+                playSound('success');
+                if (!completedMissions.has(currentIdx)) {
+                    completedMissions.add(currentIdx);
+                    score += 100 + (streak * 25);
+                    streak += 1;
+                    if (streak > maxStreak) maxStreak = streak;
+                    updateHUD();
+                }
+
+                banner.classList.add('bg-emerald-950/80', 'border-emerald-500/50');
+                icon.classList.add('bg-emerald-500/20', 'text-emerald-400');
+                icon.innerHTML = '<i class="fa-solid fa-check text-lg"></i>';
+                heading.textContent = "MISSION VERIFIED • +100 PTS";
+                heading.className = "font-bold text-sm sm:text-base text-emerald-300";
+                text.innerHTML = message;
+
+                actions.innerHTML = `
+                    <button onclick="nextMission()" class="neon-btn px-5 py-2.5 rounded-xl font-bold text-white text-xs sm:text-sm tracking-wide flex items-center gap-2">
+                        <span>${nextBtnLabel}</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                `;
+            } else {
+                playSound('error');
+                streak = 0;
+                updateHUD();
+
+                banner.classList.add('bg-rose-950/80', 'border-rose-500/50');
+                icon.classList.add('bg-rose-500/20', 'text-rose-400');
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-lg"></i>';
+                heading.textContent = MISSIONS[currentIdx].type === 'proof_check' ? "WORKED SOLUTION" : "VERIFICATION FAILED";
+                heading.className = "font-bold text-sm sm:text-base text-rose-300";
+                text.innerHTML = message;
+
+                actions.innerHTML = `
+                    <button onclick="dismissFeedback()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-semibold text-slate-200 text-xs sm:text-sm transition">
+                        Retry
+                    </button>
+                    <button onclick="nextMission()" class="px-4 py-2.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 border border-rose-400/50 font-bold text-white text-xs sm:text-sm transition flex items-center gap-1.5">
+                        <span>Skip to Next</span>
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                `;
+            }
+        }
+
+        function dismissFeedback() {
+            playSound('click');
+            document.getElementById('feedback-banner').classList.add('hidden');
+        }
+
+        function nextMission() {
+            playSound('click');
+            if (currentIdx + 1 < MISSIONS.length) {
+                loadMission(currentIdx + 1);
+            } else {
+                document.getElementById('mission-screen').classList.add('hidden');
+                document.getElementById('victory-screen').classList.remove('hidden');
+                document.getElementById('final-score').textContent = score;
+                document.getElementById('final-streak').textContent = maxStreak;
+            }
+        }
+    </script>
+</body>
+</html>
